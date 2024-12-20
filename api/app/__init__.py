@@ -5,7 +5,7 @@ import dash_bootstrap_components as dbc
 from dash.dependencies import Input, Output
 import plotly.express as px
 import pandas as pd
-from dash_app import create_dash_app
+from dashboards import create_dash_app
 
 
 def create_app(config_name):

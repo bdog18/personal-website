@@ -6,3 +6,5 @@ pymysql
 python-dotenv
 dash 
 dash-bootstrap-components
+voila
+ipykernel

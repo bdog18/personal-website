@@ -12,7 +12,7 @@
 <body>
     <div class="container">
         <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <!-- <nav class="navbar navbar-expand-lg navbar-light bg-light">
             <a class="navbar-brand" href="#">Brenden's Portfolio</a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
                     aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,17 +26,17 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/dash">Visualizations</a>
                     </li>
-                    <!-- Add other links for projects or blogs -->
                 </ul>
             </div>
-        </nav>
-
+        </nav> -->
+        {% include 'navbar.html' %}
+        
         <h1 class="my-4">Welcome to My Data Science Portfolio</h1>
         <p>This site showcases my projects and interactive visualizations.</p>
-
+        
         <!-- Link to Dash visualization page -->
         <a href="/dash" class="btn btn-primary">Go to Visualizations</a>
-
+        
     </div>
 
     <!-- Bootstrap JS (from CDN) -->
