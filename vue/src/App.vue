@@ -1,26 +1,54 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <v-app>
+    <core-bar @toggleDrawer="toggleDrawer"/>
+    <core-drawer v-if="drawer"/>
+
+    <v-main :style="mainStyle">
+      <router-view @toggleDrawer="toggleDrawer"/>
+    </v-main>
+  </v-app>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import coreBar from './components/core/CoreBar'
+import coreDrawer from './components/core/CoreDrawer'
 
 export default {
   name: 'App',
+
   components: {
-    HelloWorld
+    coreBar,
+    coreDrawer
+  },
+
+  data: () => ({
+    drawer: false,
+    drawerWidth: '220px'
+  }),
+  computed: {
+    mainStyle() {
+      if (this.drawer) {
+        return {paddingLeft: this.drawerWidth}
+      }
+      else {
+        return {paddingLeft: '0px'}
+      }
+    }
+  }, 
+  methods: {
+    toggleDrawer() {
+      this.drawer = !this.drawer
+    }
   }
 }
 </script>
 
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+<style lang="scss">
+#app_drawer{
+  margin-top: 10px;
+  height: 100% !important;
+  top: 90px;
+  max-height: calc(100% - 90px) !important;
+  width: 220px !important;
 }
 </style>

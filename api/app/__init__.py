@@ -1,10 +1,5 @@
-from flask import Flask
-import dash
-from dash import html
-import dash_bootstrap_components as dbc
-from dash.dependencies import Input, Output
-import plotly.express as px
-import pandas as pd
+from flask import Flask, jsonify
+from flask_cors import CORS
 from dashboards import create_dash_app
 
 
@@ -18,8 +13,11 @@ def create_app(config_name):
     # Load configuration from config.py
     app.config.from_object(f'config.{config_name}')
 
+    # enable cors
+    CORS(app, resources={r'/*': {'origins': '*'}})
+
     # Configure Flask routes (this will link your views to the routes)
     from .routes import configure_routes
     configure_routes(app)
-
+     
     return app
