@@ -1,17 +1,16 @@
 <template>
   <v-app>
     <core-bar @toggleDrawer="toggleDrawer"/>
-    <core-drawer v-if="drawer"/>
-
     <v-main :style="mainStyle">
+      <core-drawer v-if="drawer"/>
       <router-view @toggleDrawer="toggleDrawer"/>
     </v-main>
   </v-app>
 </template>
 
 <script>
-import coreBar from './components/core/CoreBar'
-import coreDrawer from './components/core/CoreDrawer'
+import coreBar from './components/core/CoreBar.vue'
+import coreDrawer from './components/core/CoreDrawer.vue'
 
 export default {
   name: 'App',
@@ -27,14 +26,10 @@ export default {
   }),
   computed: {
     mainStyle() {
-      if (this.drawer) {
-        return {paddingLeft: this.drawerWidth}
-      }
-      else {
-        return {paddingLeft: '0px'}
-      }
+      if (this.drawer) return { paddingLeft: this.drawerWidth }
+      else return { paddingLeft: '0px' }
     }
-  }, 
+  },
   methods: {
     toggleDrawer() {
       this.drawer = !this.drawer
@@ -42,13 +37,3 @@ export default {
   }
 }
 </script>
-
-<style lang="scss">
-#app_drawer{
-  margin-top: 10px;
-  height: 100% !important;
-  top: 90px;
-  max-height: calc(100% - 90px) !important;
-  width: 220px !important;
-}
-</style>
