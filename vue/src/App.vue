@@ -2,7 +2,7 @@
   <v-app>
     <core-bar @toggleDrawer="toggleDrawer"/>
     <v-main :style="mainStyle">
-      <core-drawer v-if="drawer"/>
+      <core-drawer v-if="drawerVisible" :visible="drawerVisible" :drawerWidth="drawerWidth"/>
       <router-view @toggleDrawer="toggleDrawer"/>
     </v-main>
   </v-app>
@@ -21,18 +21,18 @@ export default {
   },
 
   data: () => ({
-    drawer: false,
-    drawerWidth: '220px'
+    drawerVisible: false,
+    drawerWidth: '100px'
   }),
   computed: {
     mainStyle() {
-      if (this.drawer) return { paddingLeft: this.drawerWidth }
+      if (this.drawerVisible) return { paddingLeft: this.drawerWidth }
       else return { paddingLeft: '0px' }
     }
   },
   methods: {
     toggleDrawer() {
-      this.drawer = !this.drawer
+      this.drawerVisible = !this.drawerVisible
     }
   }
 }

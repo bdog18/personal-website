@@ -1,8 +1,13 @@
 <template>
     <div>
-      <p>{{ msg }}</p>
+      <iframe
+        src="https://bdog18.github.io/testnotebook/notebooks/index.html?path=notebook1.ipynb"
+        width="100%"
+        height="500px"
+        >
+        </iframe>
     </div>
-  </template>
+</template>
   
   <script>
   export default {

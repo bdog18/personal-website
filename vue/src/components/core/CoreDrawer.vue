@@ -30,7 +30,7 @@ export default {
     },
     props: {
         visible: Boolean,
-        drawerWidth: { type: String, default: '250px' },
+        drawerWidth: { type: String },
     },  
     data: () => ({
         items: [
