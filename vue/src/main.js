@@ -3,10 +3,12 @@ import App from './App.vue'
 import vuetify from './plugins/vuetify'
 import { loadFonts } from './plugins/webfontloader'
 import router from './router/router.js';
+import axiosPlugin from './plugins/axios';
 
 loadFonts()
 
 createApp(App)
   .use(vuetify)
   .use(router)
+  .use(axiosPlugin)
   .mount('#app')

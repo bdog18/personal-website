@@ -15,9 +15,8 @@ def configure_routes(app):
     
     @app.route("/notebook")
     def notebook():
-        # with open("notebooks/notebook1.ipynb", "r") as f:
-        #     notebook_content = nbformat.read(f, as_version=4)
-            
-        # html_exporter = HTMLExporter()
-        # body, resources = html_exporter.from_notebook_node(notebook_content)
         return render_template("notebook.html")
+    
+    @app.route('/api/hello', methods=['GET'])
+    def hello():
+        return jsonify({'message': 'Hello from the backend!'})

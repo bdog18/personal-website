@@ -14,7 +14,7 @@ def create_app(config_name):
     app.config.from_object(f'config.{config_name}')
 
     # enable cors
-    CORS(app, resources={r'/*': {'origins': '*'}})
+    CORS(app)
 
     # Configure Flask routes (this will link your views to the routes)
     from .routes import configure_routes
