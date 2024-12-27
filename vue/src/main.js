@@ -5,6 +5,9 @@ import { loadFonts } from './plugins/webfontloader'
 import router from './router/router.js';
 import axiosPlugin from './plugins/axios';
 
+// Import the global CSS file
+import './assets/global.css';
+
 loadFonts()
 
 createApp(App)
