@@ -2,9 +2,16 @@
     <v-navigation-drawer
     app 
     :value="visible" 
-    :width="drawerWidth" 
-    temporary
+    :width="drawerWidth"
     >
+    <div class="image-container">
+      <v-img 
+        :src="require('../../assets/brenden.png')" 
+        aspect-ratio="4/3"
+        :cover="true"
+        class="drawer-image"
+        />
+    </div>
     <v-list>
       <v-list-item-group v-if="items.length">
         <v-list-item 
@@ -30,7 +37,7 @@ export default {
     },
     props: {
         visible: Boolean,
-        drawerWidth: { type: String },
+        drawerWidth: { type: String, default: '15vw' },
     },  
     data: () => ({
         items: [
@@ -56,3 +63,24 @@ export default {
       },
 }
 </script>
+
+<style scoped>
+  .image-container {
+    display: flex; /* Center image horizontally */
+    justify-content: center;
+    margin-top: 16px; /* Add space above the image */
+  }
+
+  .drawer-image {
+    width: 100%; /* Image will take full width of the drawer */
+    max-width: 200px; /* Optional: Limit maximum width of the image */
+    border-radius: 8px; /* Optional: Make the image circular */
+    object-fit: cover; /* Ensure the image fills the container */
+    border: 4px solid #000; /* Add a 4px solid black border */
+    padding: 5px; /* Optional: Add padding between the border and the image */
+  }
+
+  .v-navigation-drawer {
+    width: 15vw !important; /* Force the width to 15% of viewport width */
+  }
+</style>

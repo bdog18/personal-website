@@ -2,7 +2,7 @@
   <v-app>
     <core-bar ref="coreBar" @toggleDrawer="toggleDrawer"/>
     <v-main :style="mainStyle">
-      <core-drawer v-if="drawerVisible" :visible="drawerVisible" :drawerWidth="drawerWidth"/>
+      <core-drawer v-if="drawerVisible" :visible="drawerVisible"/>
       <v-container fluid :style="contentDisplay">
         <router-view @toggleDrawer="toggleDrawer"/>
       </v-container>
@@ -11,8 +11,8 @@
 </template>
 
 <script>
-import coreBar from './components/core/CoreBar.vue'
-import coreDrawer from './components/core/CoreDrawer.vue'
+import coreBar from './components/core/Bar.vue'
+import coreDrawer from './components/core/Drawer.vue'
 
 export default {
   name: 'App',
@@ -23,8 +23,8 @@ export default {
   },
 
   data: () => ({
-    drawerVisible: false,
-    drawerWidth: '100px',
+    drawerVisible: true,
+    drawerWidth: '15vw',
     coreBarHeight: 0,
   }),
   mounted() {

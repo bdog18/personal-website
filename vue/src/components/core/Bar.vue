@@ -7,7 +7,7 @@
       <v-app-bar-title>Brenden Runion</v-app-bar-title>
       
       <template v-slot:append>
-        <div class="d-flex align-center"> 
+        <div class="d-flex align-center pr-4"> 
           <v-switch 
           v-model="isDark" 
           :label="themeLabel"
