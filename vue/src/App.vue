@@ -24,7 +24,7 @@ export default {
 
   data: () => ({
     drawerVisible: false,
-    drawerWidth: '10%',
+    drawerWidth: '100px',
     coreBarHeight: 0,
   }),
   mounted() {

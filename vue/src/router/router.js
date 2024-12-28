@@ -8,6 +8,21 @@ const routes = [
         component: Home
     },
     {
+        path:'/about',
+        name: 'about',
+        component: () => import('@/components/About.vue')
+    },
+    {
+        path:'/projects',
+        name: 'projects',
+        component: () => import('@/components/Projects.vue')
+    },
+    {
+        path:'/contact',
+        name: 'contact',
+        component: () => import('@/components/Contact.vue')
+    },
+    {
         path:'/ping',
         name: 'ping',
         component: () => import('@/components/PingPong.vue')
