@@ -2,7 +2,11 @@
   <v-app>
     <core-bar ref="coreBar" @toggleDrawer="toggleDrawer"/>
     <v-main :style="mainStyle">
-      <core-drawer v-if="drawerVisible" :visible="drawerVisible"/>
+      <core-drawer 
+        v-if="drawerVisible" 
+        :visible="drawerVisible"
+        @update-width="updateDrawerWidth"
+      />
       <v-container fluid :style="contentDisplay">
         <router-view @toggleDrawer="toggleDrawer"/>
       </v-container>
@@ -24,16 +28,15 @@ export default {
 
   data: () => ({
     drawerVisible: true,
-    drawerWidth: '15vw',
+    drawerWidth: '20vw',
     coreBarHeight: 0,
   }),
   mounted() {
     this.coreBarHeight = this.$refs.coreBar.$el.offsetHeight
-    console.log(this.coreBarHeight)
   },
   computed: {
     mainStyle() {
-      return {
+      return { 
         paddingLeft: this.drawerVisible ? this.drawerWidth : '0px',
       }
     },
@@ -46,6 +49,9 @@ export default {
   methods: {
     toggleDrawer() {
       this.drawerVisible = !this.drawerVisible
+    },
+    updateDrawerWidth(width) {
+      this.drawerWidth = width;
     },
   },
 }
