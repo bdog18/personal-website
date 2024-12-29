@@ -4,7 +4,7 @@
     </div>
 </template>
   
-  <script>
+<script>
   export default {
     name: 'PingPong',
     data() {
@@ -13,4 +13,4 @@
       };
     },
   };
-  </script>
+</script>

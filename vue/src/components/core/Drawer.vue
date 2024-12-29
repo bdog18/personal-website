@@ -23,12 +23,10 @@
           rel="noopener noreferrer"
           dense
         >
-          <v-list-item-content>
-            <div class="list-item-content">
-              <v-icon>{{ item.icon }}</v-icon>
-              <span>{{ item.title }}</span>
-            </div>
-          </v-list-item-content>
+          <div class="list-item-content">
+            <v-icon>{{ item.icon }}</v-icon>
+            <span>{{ item.title }}</span>
+          </div>
         </v-list-item>
       </v-list>
 
@@ -43,29 +41,33 @@ export default {
   },
   props: {
       visible: Boolean,
-      drawerWidth: { type: String, default: '20vw' },
-  },  
+    },  
   data: () => ({
+    drawerWidth: '20vw',
+    drawerMax: 200,
     items: [
-          {title: 'Github', link: 'https://github.com/bdog18', icon: "mdi-github"},
-          {title: 'LinkedIn', link: 'https://www.linkedin.com/in/brenden-runion-78869a9a', icon: "mdi-linkedin"},
+        {title: 'Github', link: 'https://github.com/bdog18', icon: "mdi-github"},
+        {title: 'LinkedIn', link: 'https://www.linkedin.com/in/brenden-runion-78869a9a', icon: "mdi-linkedin"},
       ],
-  }),
-  mounted() {
-    this.testBackend()
+    }),
+    mounted() {
+      this.emitWidth() // Call emitWidth on mount to trigger the event initially
+    },
+    computed: {
+    drawerWidthInPx() {
+      const width = Math.min((parseFloat(this.drawerWidth) * window.innerWidth) / 100, this.drawerMax)
+      return width
+    }
   },
   methods: {
-    async testBackend() {
-      try {
-        const response = await this.$axios.get('http://127.0.0.1:5000/api/hello');
-        console.log(response.data); // Should log: { message: "Hello from the backend!" }
-      } catch (error) {
-        console.error('Error communicating with the backend:', error);
-      }
-    },
-      emitWidth() {
-      this.$emit('update-width', this.drawerWidth);
-    },
+    emitWidth() {
+      this.$emit('update-width', this.drawerWidthInPx)
+    }
+  },
+  watch: {
+    visible() {
+      this.emitWidth()
+    }
   },
 }
 </script>

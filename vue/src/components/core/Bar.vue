@@ -1,5 +1,8 @@
 <template>
-  <v-app-bar :elevation="3" id="app-bar">
+  <v-app-bar 
+    :elevation="3" 
+    id="app-bar"
+  >
     <template v-slot:prepend>
       <v-app-bar-nav-icon @click="$emit('toggleDrawer')"></v-app-bar-nav-icon>
     </template>
@@ -21,10 +24,9 @@
     <template v-slot:append>
       <div class="d-flex align-center pr-4"> 
         <v-btn 
-        v-model="isDark" 
-        :icon="themeIcon"
-        @click="toggleTheme" 
-        hide-details
+          :icon="themeIcon"
+          @click="toggleTheme" 
+          hide-details
         />
       </div>
     </template>
@@ -36,34 +38,33 @@ import { useTheme } from 'vuetify';
 
 export default {
   name: 'core-bar',
-  components: {
+  data() {
+    return {
+      items: [
+        { title: 'Home', link: '/' },
+        { title: 'About', link: '/about' },
+        { title: 'Projects', link: '/projects' },
+        { title: 'Contact', link: '/contact' },
+        { title: 'PingPong', link: '/ping' },
+      ],
+    };
   },
-  data: () => ({
-    isDark: true,
-    theme: null,
-    items: [
-            {title: 'Home', link: '/',},
-            {title: 'About', link: '/about',},
-            {title: 'Projects', link: '/projects',},
-            {title: 'Contact', link: '/contact',},
-            {title: 'PingPong', link: '/ping',},
-        ],
-  }),
-  mounted() {
-    // Access Vuetify instance
-    this.theme = useTheme();
-    // Set the initial theme based on the `isDark` state
-    this.theme.global.name = this.isDark ? 'dark' : 'light';
+  setup() {
+    const theme = useTheme();
+    return { theme };
   },
   computed: {
-    themeIcon() { return this.isDark ? 'mdi-white-balance-sunny' : 'mdi-moon-waxing-crescent' }
+    isDark() {
+      return this.theme.global.name.value === 'dark';
+    },
+    themeIcon() {
+      return this.isDark ? 'mdi-weather-night' : 'mdi-weather-sunny';
+    },
   },
   methods: {
     toggleTheme() {
-      const newTheme = this.isDark ? 'light' : 'dark'
-      this.theme.global.name = newTheme
-      this.isDark = !this.isDark
+      this.theme.global.name.value = this.isDark ? 'light' : 'dark';
     },
   },
-}
+};
 </script>

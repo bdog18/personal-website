@@ -28,16 +28,20 @@ export default {
 
   data: () => ({
     drawerVisible: true,
-    drawerWidth: '20vw',
+    drawerWidth: null,
     coreBarHeight: 0,
   }),
   mounted() {
-    this.coreBarHeight = this.$refs.coreBar.$el.offsetHeight
+    this.$nextTick(() => {
+      if (this.$refs.coreBar && this.$refs.coreBar.$el) {
+        this.coreBarHeight = this.$refs.coreBar.$el.offsetHeight;
+      }
+    })
   },
   computed: {
     mainStyle() {
       return { 
-        paddingLeft: this.drawerVisible ? this.drawerWidth : '0px',
+        paddingLeft: `${this.drawerWidth}px`,
       }
     },
     contentDisplay() {
@@ -49,9 +53,10 @@ export default {
   methods: {
     toggleDrawer() {
       this.drawerVisible = !this.drawerVisible
+      this.updateDrawerWidth()
     },
     updateDrawerWidth(width) {
-      this.drawerWidth = width;
+      this.drawerWidth = width != undefined ? width : 0
     },
   },
 }
@@ -62,5 +67,9 @@ export default {
     margin: 0;
     padding: 0;
     height: 100%;
+  }
+
+  .v-main {
+    padding-left: min(20vw, 200px);
   }
 </style>
