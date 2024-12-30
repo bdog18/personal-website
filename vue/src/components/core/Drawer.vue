@@ -7,7 +7,7 @@
     >
       <div class="image-container">
         <v-img 
-          :src="require('../../assets/brenden.png')" 
+          :src="require('@/assets/brenden.png')" 
           aspect-ratio="4/3"
           :cover="true"
           class="drawer-image"
@@ -48,6 +48,7 @@ export default {
     items: [
         {title: 'Github', link: 'https://github.com/bdog18', icon: "mdi-github"},
         {title: 'LinkedIn', link: 'https://www.linkedin.com/in/brenden-runion-78869a9a', icon: "mdi-linkedin"},
+        {title: 'Contact Me', link: 'mailto:brendenrunion@gmail.com', icon: "mdi-email"}
       ],
     }),
     mounted() {
@@ -62,7 +63,7 @@ export default {
   methods: {
     emitWidth() {
       this.$emit('update-width', this.drawerWidthInPx)
-    }
+    },
   },
   watch: {
     visible() {

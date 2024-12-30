@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import about from '@/components/About.vue'
+import projects from '@/components/Projects.vue'
 
 const routes = [
     {
@@ -12,19 +13,14 @@ const routes = [
         component: about
     },
     {
+        path:'/projects',
+        name: 'projects',
+        component: projects
+    },
+    {
         path:'/hello',
         name: 'hello',
         component: () => import('@/components/HelloWorld.vue')
-    },
-    {
-        path:'/projects',
-        name: 'projects',
-        component: () => import('@/components/Projects.vue')
-    },
-    {
-        path:'/contact',
-        name: 'contact',
-        component: () => import('@/components/Contact.vue')
     },
     {
         path:'/ping',

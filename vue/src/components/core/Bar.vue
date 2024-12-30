@@ -43,7 +43,7 @@ export default {
       items: [
         { title: 'About', link: '/about' },
         { title: 'Projects', link: '/projects' },
-        { title: 'Contact', link: '/contact' },
+        { title: 'Resume', link: '/resume' },
         { title: 'HelloWorld', link: '/hello' },
         { title: 'PingPong', link: '/ping' },
       ],
