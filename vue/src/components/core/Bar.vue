@@ -41,10 +41,10 @@ export default {
   data() {
     return {
       items: [
-        { title: 'Home', link: '/' },
         { title: 'About', link: '/about' },
         { title: 'Projects', link: '/projects' },
         { title: 'Contact', link: '/contact' },
+        { title: 'HelloWorld', link: '/hello' },
         { title: 'PingPong', link: '/ping' },
       ],
     };

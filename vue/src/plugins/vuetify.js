@@ -12,27 +12,31 @@ export default createVuetify({
       light: {
         dark: false,
         colors: {
-          background: '#FFFFFF',
+          background: '#F9FAFB', // Softer white for less strain
           surface: '#FFFFFF',
-          primary: '#6200EE',
-          secondary: '#03DAC6',
-          error: '#B00020',
-          info: '#2196F3',
-          success: '#4CAF50',
-          warning: '#FB8C00',
+          primary: '#1E88E5', // Modern blue for primary
+          secondary: '#FFC107', // Vibrant yellow
+          error: '#D32F2F', // Stronger red
+          info: '#1976D2', // Classic blue
+          success: '#388E3C', // Slightly darker green
+          warning: '#FBC02D', // Lighter yellow
+          textPrimary: '#212121', // Darker text for contrast
+          textSecondary: '#757575', // Subtle gray for secondary text
         },
       },
       dark: {
         dark: true,
         colors: {
-          background: '#121212',
-          surface: '#121212',
-          primary: '#BB86FC',
-          secondary: '#03DAC6',
-          error: '#CF6679',
-          info: '#2196F3',
-          success: '#4CAF50',
-          warning: '#FB8C00',
+          background: '#181818', // Slightly lighter than pure black for comfort
+          surface: '#1E1E1E', // Elevated surfaces
+          primary: '#90CAF9', // Softer blue for primary
+          secondary: '#FFCC80', // Soft orange
+          error: '#E57373', // Gentle red
+          info: '#64B5F6', // Calming blue
+          success: '#81C784', // Soft green
+          warning: '#FFD54F', // Mellow yellow
+          textPrimary: '#E0E0E0', // Light gray for readability
+          textSecondary: '#BDBDBD', // Softer gray for secondary text
         },
       },
     },

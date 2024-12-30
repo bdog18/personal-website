@@ -1,16 +1,20 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '@/components/HelloWorld.vue'
+import about from '@/components/About.vue'
 
 const routes = [
     {
-        path:'/',
-        name: 'home',
-        component: Home
+        path: '/',
+        redirect: '/about', // Redirect to about page
     },
     {
         path:'/about',
         name: 'about',
-        component: () => import('@/components/About.vue')
+        component: about
+    },
+    {
+        path:'/hello',
+        name: 'hello',
+        component: () => import('@/components/HelloWorld.vue')
     },
     {
         path:'/projects',

@@ -25,7 +25,6 @@ export default {
     coreBar,
     coreDrawer
   },
-
   data: () => ({
     drawerVisible: true,
     drawerWidth: null,
