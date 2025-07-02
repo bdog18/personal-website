@@ -1,23 +1,17 @@
-from flask import Flask, jsonify
+import os
+from flask import Flask
 from flask_cors import CORS
-from dashboards import create_dash_app
-
+from app.controllers.test_controller import test_bp
 
 def create_app(config_name):
-    # Initialize Flask app
     app = Flask(__name__)
-
-    # Initialize the Dash app with the Flask app
-    dash_app = create_dash_app(app)
-
-    # Load configuration from config.py
     app.config.from_object(f'config.{config_name}')
 
-    # enable cors
-    CORS(app)
+    # CORS: Use environment variable
+    frontend_origin = os.getenv("FRONTEND_ORIGIN", "*")
+    CORS(app, resources={r"/api/*": {"origins": frontend_origin}})
 
-    # Configure Flask routes (this will link your views to the routes)
-    from .routes import configure_routes
-    configure_routes(app)
-     
+    # Register blueprints
+    app.register_blueprint(test_bp, url_prefix='/api')
+
     return app
