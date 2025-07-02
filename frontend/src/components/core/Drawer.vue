@@ -7,10 +7,11 @@
     >
       <div class="image-container">
         <v-img 
-          :src="require('@/assets/brenden.png')" 
-          aspect-ratio="4/3"
+          :src="require('@/assets/brenden_zoom.png')" 
+          aspect-ratio="1/1"
           :cover="true"
           class="drawer-image"
+          
           />
       </div>
 

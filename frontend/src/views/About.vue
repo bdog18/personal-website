@@ -3,13 +3,17 @@
     <v-row class="mx-auto text-center">
       <v-col>
         <!-- Avatar Section -->
-        <v-avatar size="150" class="mb-4">
-          <v-img 
-          :src="require('@/assets/brenden.png')" 
-          alt="Brenden Runion Profile Picture" 
+        <div class="d-flex justify-center">
+          <v-img
+            :src="require('@/assets/brenden1.png')"
+            alt="Brenden Runion Profile Picture"
+            width="40%"
+            aspect-ratio="16/9"
+            class="mb-4 rounded"
           />
-        </v-avatar>
-        
+        </div>
+
+
         <!-- Heading -->
         <h1>About Me</h1>
       </v-col>
@@ -60,10 +64,9 @@ export default {
 
 <style scoped>
   .about-me {
-    margin-top: 50px;
     font-family: 'Roboto', sans-serif;
   }
   p {
-    margin-bottom: 20px; /* Adjust this value for desired space */
+    margin-bottom: 20px;
   }
 </style>

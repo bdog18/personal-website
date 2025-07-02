@@ -44,8 +44,6 @@ export default {
         { title: 'About', link: '/about' },
         { title: 'Projects', link: '/projects' },
         { title: 'Resume', link: '/resume' },
-        { title: 'HelloWorld', link: '/hello' },
-        { title: 'PingPong', link: '/ping' },
       ],
     };
   },

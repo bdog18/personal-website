@@ -20,16 +20,6 @@ const routes = [
         name: 'resume',
         component: () => import('@/views/Resume.vue')
     },
-    {
-        path:'/hello',
-        name: 'hello',
-        component: () => import('@/views/HelloWorld.vue')
-    },
-    {
-        path:'/ping',
-        name: 'ping',
-        component: () => import('@/views/PingPong.vue')
-    },
 ]
 
 const router = createRouter({
