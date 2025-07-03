@@ -1,26 +1,20 @@
 <template>
   <v-container class="about-me" fluid>
     <v-card color="surface" class="pa-4">
+      <!-- Heading -->
+      <h1 class="text-center mb-6">About Me</h1>
 
-      <v-row class="mx-auto text-center">
-        <v-col>
-          <!-- Photo Section -->
-          <div class="d-flex justify-center">
-            <div style="width: 50%;">
-              <v-img
-                :src="require('@/assets/brenden1.png')"
-                alt="Brenden Runion Profile Picture"
-                class="about-me-image"
-              />
-            </div>
-          </div>
-  
-          <!-- Heading -->
-          <h1>About Me</h1>
-        </v-col>
-      </v-row>
-      <v-row class="mx-auto text-left">
-        
+      <!-- Text with Inline Image -->
+      <div class="about-me-text">
+        <!-- Floating Profile Image -->
+        <div class="image-float-wrapper">
+          <v-img
+            :src="require('@/assets/brenden1.png')"
+            alt="Brenden Runion Profile Picture"
+            class="about-me-image"
+          />
+        </div>
+
         <!-- Introduction -->
         <p class="text-h6 font-weight-medium">Hi, I'm Brenden Runion!</p>
         <p>
@@ -57,8 +51,7 @@
         <!-- Education and Background -->
         <p>
           With a strong academic foundation—dual bachelor's degrees in Sociology and Statistics, and an 
-          <strong>M.S. in Data Science from the University of Denver </strong>(4.0 GPA). 
-          I combine technical expertise with a nuanced understanding of human behavior 
+          <strong>M.S. in Data Science from the University of Denver</strong> (4.0 GPA)—I combine technical expertise with a nuanced understanding of human behavior 
           and social systems. This helps me approach data challenges with both analytical rigor and contextual awareness.
         </p>
 
@@ -68,8 +61,7 @@
           Spanish to broaden my communication skills, and I thrive in environments that encourage curiosity, cross-functional 
           teamwork, and innovation.
         </p>
-  
-      </v-row>
+      </div>
     </v-card>
   </v-container>
 </template>
@@ -81,14 +73,34 @@ export default {
 </script>
 
 <style scoped>
-  .about-me {
-    font-family: 'Roboto', sans-serif;
+.about-me {
+  font-family: 'Roboto', sans-serif;
+}
+
+.about-me-text p {
+  margin-bottom: 20px;
+}
+
+.image-float-wrapper {
+  float: right;
+  margin: 0 0 20px 20px;
+  border: 4px solid #000;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 50%;
+  height: auto;
+}
+.about-me-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .about-me-float-image {
+    float: none;
+    display: block;
+    margin: 0 auto 20px auto;
   }
-  p {
-    margin-bottom: 20px;
-  }
-  .about-me-image {
-    border-radius: 8px;
-    border: 4px solid #000;
-  }
+}
 </style>

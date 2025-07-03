@@ -2,6 +2,7 @@
   <v-container fluid>
     <v-card color="surface" class="pa-4">
       <div class="resume-wrapper">
+        <h1 class="text-center mb-6">Resume</h1>
         <div class="resume-button">
           <v-btn
             color="primary"
