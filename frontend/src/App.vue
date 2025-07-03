@@ -1,13 +1,14 @@
 <template>
-  <v-app>
+  <v-app color="background">
     <core-bar ref="coreBar" @toggleDrawer="toggleDrawer" color="primary"/>
     <v-main :style="mainStyle">
       <core-drawer 
         v-if="drawerVisible" 
         :visible="drawerVisible"
         @update-width="updateDrawerWidth"
+        color="surface"
       />
-      <v-container fluid :style="contentDisplay">
+      <v-container fluid>
         <router-view @toggleDrawer="toggleDrawer"/>
       </v-container>
     </v-main>
@@ -41,11 +42,6 @@ export default {
     mainStyle() {
       return { 
         paddingLeft: `${this.drawerWidth}px`,
-      }
-    },
-    contentDisplay() {
-      return {
-        height: `calc(100vh - ${this.coreBarHeight}px)`,
       }
     }
   },

@@ -24,7 +24,11 @@ const routes = [
 
 const router = createRouter({
     history: createWebHistory(), // History mode for routing
-    routes
+    routes,
+    scrollBehavior() {
+        // Always scroll to top
+        return { top: 0 };
+    },
   })
   
 export default router

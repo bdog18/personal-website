@@ -12,21 +12,21 @@ export default createVuetify({
       light: {
         dark: false,
         colors: {
-          text: '#00010f',
-          background: '#fafaff',
-          primary: '#2431e5',
-          secondary: '#ed6d72',
-          accent: '#fcb831',
+          background: '#e8ebf0', // Soft muted gray-blue (gentler than pure white)
+          surface:    '#d8dde4', // Balanced light gray-blue for cards
+          primary:    '#0457f1', // Vivid deep blue (emphasis, links)
+          secondary:  '#6494ed', // Cornflower blue (buttons, highlights)
+          accent:     '#d1d1cc', // Cool light gray (subtle highlights)
         },
       },
       dark: {
         dark: true,
         colors: {
-          background: '#000005',
-          surface: '#000005',
-          primary: '#1a27db',
-          secondary: '#911216',
-          accent: '#ce8a03',
+          background: '#1a1f2a', // Dark navy-gray (not pure black)
+          surface:    '#2b3240', // Charcoal with subtle blue tone
+          primary:    '#12429b', // Navy blue (buttons, highlights)
+          secondary:  '#0e61fb', // Bright royal blue (emphasis, links)
+          accent:     '#33332e', // Charcoal gray (subtle highlights)
         },
       },
     },
