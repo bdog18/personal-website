@@ -2,7 +2,7 @@
   <v-container class="about-me">
     <v-row class="mx-auto text-center">
       <v-col>
-        <!-- Avatar Section -->
+        <!-- Photo Section -->
         <div class="d-flex justify-center">
           <v-img
             :src="require('@/assets/brenden1.png')"
@@ -12,7 +12,6 @@
             class="mb-4 rounded"
           />
         </div>
-
 
         <!-- Heading -->
         <h1>About Me</h1>

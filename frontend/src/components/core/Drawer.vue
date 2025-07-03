@@ -48,7 +48,7 @@ export default {
     drawerMax: 200,
     items: [
         {title: 'Github', link: 'https://github.com/bdog18', icon: "mdi-github"},
-        {title: 'LinkedIn', link: 'https://www.linkedin.com/in/brenden-runion-78869a9a', icon: "mdi-linkedin"},
+        {title: 'LinkedIn', link: 'https://www.linkedin.com/in/brenden-runion', icon: "mdi-linkedin"},
         {title: 'Contact Me', link: 'mailto:brendenrunion@gmail.com', icon: "mdi-email"}
       ],
     }),
