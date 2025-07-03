@@ -14,7 +14,7 @@
     <div class="resume-outer">
       <div class="resume-container light-forced">
         <h1>Brenden Runion</h1>
-        <p class="contact">BrendenRunion@gmail.com ❖ (307) 274-6129 ❖ Denver, Colorado</p>
+        <p class="contact">brendenrunion@gmail.com ❖ (307) 274-6129 ❖ Denver, Colorado</p>
 
         <hr />
 

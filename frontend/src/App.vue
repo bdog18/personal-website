@@ -1,6 +1,6 @@
 <template>
   <v-app>
-    <core-bar ref="coreBar" @toggleDrawer="toggleDrawer"/>
+    <core-bar ref="coreBar" @toggleDrawer="toggleDrawer" color="primary"/>
     <v-main :style="mainStyle">
       <core-drawer 
         v-if="drawerVisible" 
@@ -61,7 +61,7 @@ export default {
 }
 </script>
 
-<style scoped>
+<style>
   html, body {
     margin: 0;
     padding: 0;

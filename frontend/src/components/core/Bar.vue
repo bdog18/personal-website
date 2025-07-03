@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import { useTheme } from 'vuetify';
+import { useTheme } from 'vuetify'
 
 export default {
   name: 'core-bar',
@@ -45,24 +45,24 @@ export default {
         { title: 'Projects', link: '/projects' },
         { title: 'Resume', link: '/resume' },
       ],
-    };
+    }
   },
   setup() {
-    const theme = useTheme();
-    return { theme };
+    const theme = useTheme()
+    return { theme }
   },
   computed: {
     isDark() {
-      return this.theme.global.name.value === 'dark';
+      return this.theme.global.name.value === 'dark'
     },
     themeIcon() {
-      return this.isDark ? 'mdi-weather-night' : 'mdi-weather-sunny';
+      return this.isDark ? 'mdi-weather-night' : 'mdi-weather-sunny'
     },
   },
   methods: {
     toggleTheme() {
-      this.theme.global.name.value = this.isDark ? 'light' : 'dark';
+      this.theme.global.name.value = this.isDark ? 'light' : 'dark'
     },
   },
-};
+}
 </script>

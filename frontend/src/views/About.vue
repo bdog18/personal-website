@@ -4,13 +4,14 @@
       <v-col>
         <!-- Photo Section -->
         <div class="d-flex justify-center">
-          <v-img
-            :src="require('@/assets/brenden1.png')"
-            alt="Brenden Runion Profile Picture"
-            width="40%"
-            aspect-ratio="16/9"
-            class="mb-4 rounded"
-          />
+          <div style="width: 50%;">
+            <v-img
+              :src="require('@/assets/brenden1.png')"
+              alt="Brenden Runion Profile Picture"
+              aspect-ratio="1"
+              class="mb-4 rounded"
+            />
+          </div>
         </div>
 
         <!-- Heading -->
