@@ -58,3 +58,7 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Cache directories
+.ruff_cache/
+.mypy_cache/
