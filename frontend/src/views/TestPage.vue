@@ -7,23 +7,24 @@
 </template>
 
 <script>
-import testService from '@/services/testService'
+import testService from '@/services/testService';
 
 export default {
   name: 'TestPage',
   data() {
     return {
-      message: ''
-    }
+      message: '',
+    };
   },
   mounted() {
-    testService.getTestMessage(this.$axios)
-      .then(res => {
-        this.message = res.data.message
+    testService
+      .getTestMessage(this.$axios)
+      .then((res) => {
+        this.message = res.data.message;
       })
-      .catch(err => {
-        console.error('Error fetching test message:', err)
-      })
-  }
-}
+      .catch((err) => {
+        console.error('Error fetching test message:', err);
+      });
+  },
+};
 </script>

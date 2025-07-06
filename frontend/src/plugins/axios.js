@@ -9,7 +9,7 @@ const axiosInstance = axios.create({
 });
 
 export default {
-    install(app) {
-      app.config.globalProperties.$axios = axiosInstance;
-    },
-  };
+  install(app) {
+    app.config.globalProperties.$axios = axiosInstance;
+  },
+};

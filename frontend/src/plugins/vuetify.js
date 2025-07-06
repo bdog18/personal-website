@@ -1,9 +1,9 @@
 // Styles
-import '@mdi/font/css/materialdesignicons.css'
-import 'vuetify/styles'
+import '@mdi/font/css/materialdesignicons.css';
+import 'vuetify/styles';
 
 // Vuetify
-import { createVuetify } from 'vuetify'
+import { createVuetify } from 'vuetify';
 
 export default createVuetify({
   theme: {
@@ -13,20 +13,20 @@ export default createVuetify({
         dark: false,
         colors: {
           background: '#e8ebf0', // Soft muted gray-blue (gentler than pure white)
-          surface:    '#d8dde4', // Balanced light gray-blue for cards
-          primary:    '#0457f1', // Vivid deep blue (emphasis, links)
-          secondary:  '#6494ed', // Cornflower blue (buttons, highlights)
-          accent:     '#d1d1cc', // Cool light gray (subtle highlights)
+          surface: '#d8dde4', // Balanced light gray-blue for cards
+          primary: '#0457f1', // Vivid deep blue (emphasis, links)
+          secondary: '#6494ed', // Cornflower blue (buttons, highlights)
+          accent: '#d1d1cc', // Cool light gray (subtle highlights)
         },
       },
       dark: {
         dark: true,
         colors: {
           background: '#1a1f2a', // Dark navy-gray (not pure black)
-          surface:    '#2b3240', // Charcoal with subtle blue tone
-          primary:    '#12429b', // Navy blue (buttons, highlights)
-          secondary:  '#0e61fb', // Bright royal blue (emphasis, links)
-          accent:     '#33332e', // Charcoal gray (subtle highlights)
+          surface: '#2b3240', // Charcoal with subtle blue tone
+          primary: '#12429b', // Navy blue (buttons, highlights)
+          secondary: '#0e61fb', // Bright royal blue (emphasis, links)
+          accent: '#33332e', // Charcoal gray (subtle highlights)
         },
       },
     },

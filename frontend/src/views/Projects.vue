@@ -26,7 +26,6 @@
   </v-container>
 </template>
 
-
 <script>
 export default {
   name: 'projects-page',
@@ -50,8 +49,7 @@ export default {
       return this.$vuetify.theme.global.name;
     },
   },
-  methods: {
-  },
+  methods: {},
 };
 </script>
 

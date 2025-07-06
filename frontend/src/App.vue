@@ -1,30 +1,30 @@
 <template>
   <v-app color="background">
-    <core-bar ref="coreBar" @toggleDrawer="toggleDrawer" color="primary"/>
+    <core-bar ref="coreBar" @toggleDrawer="toggleDrawer" color="primary" />
     <v-main :style="mainStyle">
-      <core-drawer 
-        v-if="drawerVisible" 
+      <core-drawer
+        v-if="drawerVisible"
         :visible="drawerVisible"
         @update-width="updateDrawerWidth"
         color="surface"
       />
       <v-container fluid>
-        <router-view @toggleDrawer="toggleDrawer"/>
+        <router-view @toggleDrawer="toggleDrawer" />
       </v-container>
     </v-main>
   </v-app>
 </template>
 
 <script>
-import coreBar from './components/core/Bar.vue'
-import coreDrawer from './components/core/Drawer.vue'
+import coreBar from './components/core/Bar.vue';
+import coreDrawer from './components/core/Drawer.vue';
 
 export default {
   name: 'App',
 
   components: {
     coreBar,
-    coreDrawer
+    coreDrawer,
   },
   data: () => ({
     drawerVisible: true,
@@ -36,35 +36,36 @@ export default {
       if (this.$refs.coreBar && this.$refs.coreBar.$el) {
         this.coreBarHeight = this.$refs.coreBar.$el.offsetHeight;
       }
-    })
+    });
   },
   computed: {
     mainStyle() {
-      return { 
+      return {
         paddingLeft: `${this.drawerWidth}px`,
-      }
-    }
+      };
+    },
   },
   methods: {
     toggleDrawer() {
-      this.drawerVisible = !this.drawerVisible
-      this.updateDrawerWidth()
+      this.drawerVisible = !this.drawerVisible;
+      this.updateDrawerWidth();
     },
     updateDrawerWidth(width) {
-      this.drawerWidth = width != undefined ? width : 0
+      this.drawerWidth = width != undefined ? width : 0;
     },
   },
-}
+};
 </script>
 
 <style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-  }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
 
-  .v-main {
-    padding-left: min(20vw, 200px);
-  }
+.v-main {
+  padding-left: min(20vw, 200px);
+}
 </style>
