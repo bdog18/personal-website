@@ -1,26 +1,26 @@
 <template>
-  <v-app-bar :elevation="3" id="app-bar">
-    <template v-slot:prepend>
-      <v-app-bar-nav-icon @click="$emit('toggleDrawer')"></v-app-bar-nav-icon>
+  <v-app-bar id="app-bar" :elevation="4" class="app-bar">
+    <template #prepend>
+      <v-app-bar-nav-icon
+        class="nav-icon"
+        :ripple="false"
+        @click="$emit('toggle-drawer')"
+      ></v-app-bar-nav-icon>
     </template>
 
-    <v-app-bar-title>Brenden Runion</v-app-bar-title>
+    <v-app-bar-title class="app-title">
+      <span class="title-text">Brenden Runion</span>
+    </v-app-bar-title>
 
-    <v-toolbar-items class="ml-auto d-flex align-center">
-      <router-link
-        v-for="(item, index) in items"
-        :key="index"
-        :to="item.link"
-        class="mx-3 text-decoration-none"
-        style="color: inherit"
-      >
-        {{ item.title }}
-      </router-link>
-    </v-toolbar-items>
-
-    <template v-slot:append>
+    <template #append>
       <div class="d-flex align-center pr-4">
-        <v-btn :icon="themeIcon" @click="toggleTheme" hide-details />
+        <v-btn
+          :icon="themeIcon"
+          class="theme-toggle"
+          variant="text"
+          :ripple="false"
+          @click="toggleTheme"
+        />
       </div>
     </template>
   </v-app-bar>
@@ -31,18 +31,20 @@ import { useTheme } from 'vuetify';
 
 export default {
   name: 'core-bar',
-  data() {
-    return {
-      items: [
-        { title: 'About', link: '/about' },
-        { title: 'Projects', link: '/projects' },
-        { title: 'Resume', link: '/resume' },
-      ],
-    };
-  },
+  emits: ['toggle-drawer'],
   setup() {
     const theme = useTheme();
+
+    // Restore saved theme on component mount
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    theme.global.name.value = savedTheme;
+
     return { theme };
+  },
+  data() {
+    return {
+      // Navigation items moved to drawer
+    };
   },
   computed: {
     isDark() {
@@ -54,8 +56,113 @@ export default {
   },
   methods: {
     toggleTheme() {
-      this.theme.global.name.value = this.isDark ? 'light' : 'dark';
+      const newTheme = this.isDark ? 'light' : 'dark';
+      this.theme.global.name.value = newTheme;
+      localStorage.setItem('theme', newTheme);
     },
   },
 };
 </script>
+
+<style scoped>
+.app-bar {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--v-theme-primary)) 0%,
+    rgba(var(--v-theme-primary), 0.9) 100%
+  ) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(var(--v-theme-primary), 0.3) !important;
+}
+
+.app-title {
+  flex-grow: 1;
+  text-align: center;
+}
+
+.title-text {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: white !important;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.title-text:hover {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: scale(1.02);
+}
+
+.nav-icon {
+  color: white !important;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.nav-icon:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle {
+  color: white !important;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced primary color styling */
+.app-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.app-bar:hover::before {
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .title-text {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* Light/Dark theme adjustments */
+.theme--light .app-bar {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--v-theme-primary)) 0%,
+    rgba(var(--v-theme-primary), 0.95) 100%
+  ) !important;
+}
+
+.theme--dark .app-bar {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--v-theme-primary)) 0%,
+    rgba(var(--v-theme-primary), 0.85) 100%
+  ) !important;
+}
+</style>

@@ -8,7 +8,7 @@
 
 <script>
 export default {
-  name: 'PingPong',
+  name: 'i-frame-test',
   data() {
     return {
       msg: 'Hello!',

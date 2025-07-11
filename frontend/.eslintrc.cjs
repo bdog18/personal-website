@@ -16,5 +16,7 @@ module.exports = {
     requireConfigFile: false,
   },
   extends: ['eslint:recommended', 'plugin:vue/vue3-recommended', 'prettier'],
-  rules: {},
+  rules: {
+    'vue/component-definition-name-casing': ['error', 'kebab-case'],
+  },
 };

@@ -10,7 +10,7 @@
 import testService from '@/services/testService';
 
 export default {
-  name: 'TestPage',
+  name: 'test-page',
   data() {
     return {
       message: '',

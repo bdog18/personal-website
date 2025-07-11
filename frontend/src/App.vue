@@ -1,15 +1,15 @@
 <template>
   <v-app color="background">
-    <core-bar ref="coreBar" @toggleDrawer="toggleDrawer" color="primary" />
+    <core-bar ref="coreBar" color="primary" @toggle-drawer="toggleDrawer" />
     <v-main :style="mainStyle">
       <core-drawer
         v-if="drawerVisible"
         :visible="drawerVisible"
-        @update-width="updateDrawerWidth"
         color="surface"
+        @update-width="updateDrawerWidth"
       />
       <v-container fluid>
-        <router-view @toggleDrawer="toggleDrawer" />
+        <router-view @toggle-drawer="toggleDrawer" />
       </v-container>
     </v-main>
   </v-app>
@@ -20,7 +20,7 @@ import coreBar from './components/core/Bar.vue';
 import coreDrawer from './components/core/Drawer.vue';
 
 export default {
-  name: 'App',
+  name: 'app',
 
   components: {
     coreBar,
@@ -31,19 +31,19 @@ export default {
     drawerWidth: null,
     coreBarHeight: 0,
   }),
-  mounted() {
-    this.$nextTick(() => {
-      if (this.$refs.coreBar && this.$refs.coreBar.$el) {
-        this.coreBarHeight = this.$refs.coreBar.$el.offsetHeight;
-      }
-    });
-  },
   computed: {
     mainStyle() {
       return {
         paddingLeft: `${this.drawerWidth}px`,
       };
     },
+  },
+  mounted() {
+    this.$nextTick(() => {
+      if (this.$refs.coreBar && this.$refs.coreBar.$el) {
+        this.coreBarHeight = this.$refs.coreBar.$el.offsetHeight;
+      }
+    });
   },
   methods: {
     toggleDrawer() {
