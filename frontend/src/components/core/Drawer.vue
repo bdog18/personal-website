@@ -129,6 +129,7 @@ export default {
   border-right: 1px solid rgba(var(--v-theme-on-surface), 0.12);
   backdrop-filter: blur(10px);
   width: 20vw !important;
+  max-width: 200px !important;
 }
 
 .drawer-header {

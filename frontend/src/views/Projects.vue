@@ -1,6 +1,6 @@
 <template>
   <page-wrapper
-    title="My Projects"
+    title="Projects"
     subtitle="A collection of projects I've worked on, showcasing various technologies and skills"
     max-width="wide"
   >
@@ -56,6 +56,17 @@
           <!-- Action Buttons -->
           <v-card-actions class="pa-4">
             <v-btn
+              v-if="project.codeLink"
+              :href="project.codeLink"
+              target="_blank"
+              color="primary"
+              variant="elevated"
+              prepend-icon="mdi-github"
+            >
+              View Code
+            </v-btn>
+
+            <v-btn
               v-if="project.liveLink"
               :href="project.liveLink"
               target="_blank"
@@ -64,17 +75,6 @@
               prepend-icon="mdi-open-in-new"
             >
               Live Demo
-            </v-btn>
-
-            <v-btn
-              v-if="project.codeLink"
-              :href="project.codeLink"
-              target="_blank"
-              color="secondary"
-              variant="outlined"
-              prepend-icon="mdi-github"
-            >
-              View Code
             </v-btn>
 
             <v-spacer></v-spacer>
@@ -199,7 +199,7 @@ export default {
 
 .project-overlay .v-chip {
   opacity: 0.9;
-  background-color: rgba(var(--v-theme-primary), 0.9) !important;
+  background-color: rgba(var(--v-theme-secondary), 0.9) !important;
 }
 
 .project-description {

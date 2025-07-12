@@ -82,9 +82,8 @@ export default {
 }
 
 .title-text {
-  font-size: 1.5rem !important;
+  font-size: 2rem !important;
   font-weight: 700 !important;
-  color: white !important;
   letter-spacing: 0.5px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;

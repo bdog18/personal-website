@@ -2,6 +2,7 @@
   <page-wrapper
     title="About Me"
     subtitle="Get to know more about my background, experience, and passion for data science and software engineering"
+    max-width="wide"
   >
     <!-- Text with Inline Image -->
     <div class="about-me-text">
