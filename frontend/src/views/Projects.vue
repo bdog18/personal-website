@@ -79,9 +79,11 @@
 
             <v-spacer></v-spacer>
 
-            <v-chip
+            <v-chip 
               :color="project.status === 'Completed' ? 'success' : 'warning'"
               small
+              class="status-chip"
+              :class="{ 'status-completed': project.status === 'Completed' }"
             >
               {{ project.status }}
             </v-chip>
@@ -119,41 +121,41 @@ export default {
     return {
       projects: [
         {
-          title: 'E-Commerce Dashboard',
-          subtitle: 'Full-Stack Web Application',
+          title: 'GLCM X-ray Classifier',
+          subtitle: 'Machine Learning Medical Imaging',
           description:
-            'A comprehensive e-commerce management dashboard built with Vue.js and Node.js. Features real-time analytics, inventory management, and customer insights with a modern, responsive design.',
+            'A computer vision project that leverages Gray-Level Co-occurrence Matrix (GLCM) texture analysis to classify X-ray images. Built with Python and scikit-learn, this project demonstrates advanced image processing techniques for medical imaging applications.',
           image:
-            'https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-          technologies: ['Vue.js', 'Node.js', 'MongoDB', 'Express'],
+            'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+          technologies: ['Python', 'scikit-learn', 'OpenCV', 'NumPy', 'Matplotlib'],
           features: [
-            'Real-time sales analytics and reporting',
-            'Inventory management with low-stock alerts',
-            'Customer relationship management (CRM)',
-            'Responsive design for mobile and desktop',
-            'RESTful API with JWT authentication',
+            'GLCM texture feature extraction from X-ray images',
+            'Support Vector Machine (SVM) classification',
+            'Image preprocessing and normalization pipeline',
+            'Performance evaluation with accuracy metrics',
+            'Visualization of classification results',
           ],
-          liveLink: 'https://your-demo-site.com',
-          codeLink: 'https://github.com/bdog18/ecommerce-dashboard',
+          liveLink: null,
+          codeLink: 'https://github.com/bdog18/glcm-xray-classifier',
           status: 'Completed',
         },
         {
-          title: 'Task Management API',
-          subtitle: 'RESTful Backend Service',
+          title: 'AutoDocGen',
+          subtitle: 'AI-Powered Documentation Generator',
           description:
-            'A robust task management API built with Python Flask and PostgreSQL. Implements user authentication, project organization, and team collaboration features with comprehensive documentation.',
+            'An intelligent documentation generation tool that leverages Large Language Models to automatically create comprehensive docstrings for Python code. Currently supports Python with planned expansion to JavaScript and C# codebases.',
           image:
-            'https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-          technologies: ['Python', 'Flask', 'PostgreSQL', 'Docker'],
+            'https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+          technologies: ['Python', 'OpenAI API', 'AST Parsing', 'CLI'],
           features: [
-            'User authentication and authorization',
-            'Project and task organization',
-            'Team collaboration and permissions',
-            'Automated email notifications',
-            'Comprehensive API documentation',
+            'Automatic Python docstring generation using LLM',
+            'AST-based code analysis for context understanding',
+            'Command-line interface for batch processing',
+            'Support for multiple docstring formats (Google, NumPy)',
+            'Planned multi-language support (JavaScript, C#)',
           ],
           liveLink: null,
-          codeLink: 'https://github.com/bdog18/task-management-api',
+          codeLink: 'https://github.com/bdog18/auto-doc-generator',
           status: 'In Progress',
         },
       ],
@@ -239,6 +241,25 @@ export default {
   margin-top: auto;
   padding-top: 1.5rem !important;
   border-top: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+}
+
+.status-chip {
+  opacity: .9 !important;
+  background-color: rgba(var(--v-theme-warning), 0.9) !important;
+  color: rgb(var(--v-theme-on-surface)) !important;
+}
+
+.status-chip.status-completed {
+  background-color: rgba(var(--v-theme-success), 0.9) !important;
+}
+
+.status-chip.v-chip--variant-elevated {
+  background-color: rgba(var(--v-theme-warning), 0.9) !important;
+  color: rgb(var(--v-theme-on-surface)) !important;
+}
+
+.status-chip.status-completed.v-chip--variant-elevated {
+  background-color: rgba(var(--v-theme-success), 0.9) !important;
 }
 
 /* Responsive adjustments */
