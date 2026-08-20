@@ -15,13 +15,18 @@
       >
         <v-card class="project-card" elevation="4" hover>
           <!-- Project Image -->
-          <v-img :src="project.image" height="250" cover class="project-image">
+          <v-img
+            :src="project.image"
+            :aspect-ratio="16 / 9"
+            cover
+            class="project-image"
+          >
             <div class="project-overlay">
               <v-chip
                 v-for="tech in project.technologies"
                 :key="tech"
                 class="ma-1"
-                small
+                size="small"
               >
                 {{ tech }}
               </v-chip>
@@ -54,7 +59,7 @@
           </v-card-text>
 
           <!-- Action Buttons -->
-          <v-card-actions class="pa-4">
+          <v-card-actions class="card-actions">
             <v-btn
               v-if="project.codeLink"
               :href="project.codeLink"
@@ -77,11 +82,11 @@
               Live Demo
             </v-btn>
 
-            <v-spacer></v-spacer>
+            <v-spacer class="d-none d-sm-flex"></v-spacer>
 
-            <v-chip 
+            <v-chip
               :color="project.status === 'Completed' ? 'success' : 'warning'"
-              small
+              size="small"
               class="status-chip"
               :class="{ 'status-completed': project.status === 'Completed' }"
             >
@@ -127,7 +132,13 @@ export default {
             'A computer vision project that leverages Gray-Level Co-occurrence Matrix (GLCM) texture analysis to classify X-ray images. Built with Python and scikit-learn, this project demonstrates advanced image processing techniques for medical imaging applications.',
           image:
             'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-          technologies: ['Python', 'scikit-learn', 'OpenCV', 'NumPy', 'Matplotlib'],
+          technologies: [
+            'Python',
+            'scikit-learn',
+            'OpenCV',
+            'NumPy',
+            'Matplotlib',
+          ],
           features: [
             'GLCM texture feature extraction from X-ray images',
             'Support Vector Machine (SVM) classification',
@@ -174,7 +185,7 @@ export default {
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 
@@ -193,7 +204,7 @@ export default {
   left: 0;
   right: 0;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 100%);
-  padding: 1rem;
+  padding: 0.5rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -205,6 +216,7 @@ export default {
 }
 
 .project-description {
+  font-size: var(--font-body);
   line-height: 1.6;
   margin-bottom: 1rem;
 }
@@ -215,21 +227,27 @@ export default {
 }
 
 .feature-list li {
+  font-size: var(--font-small);
   margin-bottom: 0.5rem;
   line-height: 1.4;
 }
 
 .v-card-title {
-  font-size: 1.5rem !important;
+  font-size: var(--font-card-title) !important;
   font-weight: 600 !important;
   line-height: 1.3 !important;
   padding-bottom: 0.5rem !important;
+  /* v-card-title truncates to one line by default, which clips longer names
+     on narrow cards. */
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .v-card-subtitle {
-  font-size: 0.95rem !important;
+  font-size: var(--font-small) !important;
   opacity: 0.8;
   font-weight: 500 !important;
+  white-space: normal;
 }
 
 .v-card-text {
@@ -237,14 +255,17 @@ export default {
   padding-top: 1rem !important;
 }
 
-.v-card-actions {
+.card-actions {
   margin-top: auto;
-  padding-top: 1.5rem !important;
+  /* Buttons and the status chip wrap onto a second line instead of
+     overflowing the card on a phone. */
+  flex-wrap: wrap;
+  padding: var(--content-padding-tight) 1rem 1rem 1rem !important;
   border-top: 1px solid rgba(var(--v-theme-on-surface), 0.12);
 }
 
 .status-chip {
-  opacity: .9 !important;
+  opacity: 0.9 !important;
   background-color: rgba(var(--v-theme-warning), 0.9) !important;
   color: rgb(var(--v-theme-on-surface)) !important;
 }
@@ -262,8 +283,8 @@ export default {
   background-color: rgba(var(--v-theme-success), 0.9) !important;
 }
 
-/* Responsive adjustments */
-@media (max-width: 960px) {
+/* Lift-on-hover is a pointer affordance; it just causes jitter on touch. */
+@media (hover: none) {
   .project-card:hover {
     transform: none;
   }

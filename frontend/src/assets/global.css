@@ -1,3 +1,26 @@
+/* Fluid sizing tokens.
+   Layout and type across the app scale off these instead of stepping between
+   breakpoints, so the same values cover phones through desktops. Each clamp is
+   min / preferred (rem base + vw growth) / max. */
+:root {
+  /* Spacing */
+  --page-gutter: clamp(0.75rem, 2.5vw, 2rem);
+  --content-padding: clamp(1rem, 3vw, 2rem);
+  --content-padding-tight: clamp(0.5rem, 2vw, 1rem);
+  --section-gap: clamp(1rem, 2.5vw, 2rem);
+
+  /* Typography */
+  --font-app-title: clamp(1.15rem, 0.85rem + 1.6vw, 2rem);
+  --font-page-title: clamp(1.75rem, 1.3rem + 2.2vw, 2.5rem);
+  --font-page-subtitle: clamp(0.95rem, 0.9rem + 0.5vw, 1.125rem);
+  --font-card-title: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+  --font-body: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+  --font-small: clamp(0.8rem, 0.77rem + 0.2vw, 0.95rem);
+
+  /* Shared shape */
+  --radius-card: 12px;
+}
+
 .iframe-container {
   width: 100%;
   height: 100%;
@@ -5,7 +28,9 @@
   padding: 0;
 }
 
-iframe {
+.iframe-container iframe {
+  display: block;
   width: 100%;
   height: 100%;
+  border: 0;
 }

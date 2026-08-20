@@ -1,16 +1,17 @@
 <template>
   <v-navigation-drawer
-    app
-    :value="visible"
+    :model-value="modelValue"
     :width="drawerWidth"
+    :temporary="mobile"
+    :permanent="!mobile"
     class="custom-drawer"
-    @update:width="emitWidth"
+    @update:model-value="$emit('update:modelValue', $event)"
   >
     <div class="drawer-header">
       <div class="image-container">
         <v-img
           :src="require('@/assets/brenden_zoom.png')"
-          aspect-ratio="1/1"
+          :aspect-ratio="1"
           :cover="true"
           class="drawer-image"
         />
@@ -22,9 +23,7 @@
         <v-list-item
           v-for="(item, index) in navigationItems"
           :key="index"
-          :href="item.link"
-          target="_self"
-          rel="noopener noreferrer"
+          :to="item.link"
           class="nav-item"
           density="comfortable"
         >
@@ -55,16 +54,21 @@
 </template>
 
 <script>
+import { useDisplay } from 'vuetify';
+
 export default {
   name: 'core-drawer',
   components: {},
   props: {
-    visible: Boolean,
+    modelValue: Boolean,
   },
-  emits: ['update-width'],
+  emits: ['update:modelValue'],
+  setup() {
+    const { mobile, width } = useDisplay();
+
+    return { mobile, viewportWidth: width };
+  },
   data: () => ({
-    drawerWidth: '20vw',
-    drawerMax: 200,
     navigationItems: [
       {
         title: 'About',
@@ -95,25 +99,13 @@ export default {
     ],
   }),
   computed: {
-    drawerWidthInPx() {
-      const width = Math.min(
-        (parseFloat(this.drawerWidth) * window.innerWidth) / 100,
-        this.drawerMax,
-      );
-      return width;
-    },
-  },
-  watch: {
-    visible() {
-      this.emitWidth();
-    },
-  },
-  mounted() {
-    this.emitWidth(); // Call emitWidth on mount to trigger the event initially
-  },
-  methods: {
-    emitWidth() {
-      this.$emit('update-width', this.drawerWidthInPx);
+    // Vuetify reserves this many pixels for the drawer in the app layout, so
+    // the width has to be a number rather than a CSS clamp().
+    drawerWidth() {
+      if (this.mobile) {
+        return Math.min(280, Math.round(this.viewportWidth * 0.8));
+      }
+      return Math.round(Math.min(240, Math.max(180, this.viewportWidth * 0.2)));
     },
   },
 };
@@ -128,8 +120,14 @@ export default {
   ) !important;
   border-right: 1px solid rgba(var(--v-theme-on-surface), 0.12);
   backdrop-filter: blur(10px);
-  width: 20vw !important;
-  max-width: 200px !important;
+}
+
+/* Lay the drawer out as a column so the social links sit against the
+   bottom at any viewport height, rather than being absolutely positioned
+   where they can overlap the nav on a short screen. */
+.custom-drawer :deep(.v-navigation-drawer__content) {
+  display: flex;
+  flex-direction: column;
 }
 
 .drawer-header {
@@ -138,8 +136,9 @@ export default {
     rgba(var(--v-theme-primary), 0.1) 0%,
     rgba(var(--v-theme-secondary), 0.05) 100%
   );
-  padding: 1.5rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  flex-shrink: 0;
 }
 
 .image-container {
@@ -164,7 +163,6 @@ export default {
 
 .drawer-content {
   padding: 1rem 0;
-  flex-grow: 1;
 }
 
 .navigation-list {
@@ -193,7 +191,7 @@ export default {
 }
 
 .nav-text {
-  font-size: 1rem;
+  font-size: var(--font-body);
   font-weight: 500;
   color: rgb(var(--v-theme-on-surface));
   text-decoration: none;
@@ -206,20 +204,18 @@ export default {
 }
 
 .social-links {
-  position: absolute;
-  bottom: 20px;
-  left: 0;
-  right: 0;
+  margin-top: auto;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
-  padding: 0 1rem;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  padding: 1rem;
 }
 
 .social-link {
   color: rgb(var(--v-theme-on-surface));
   text-decoration: none;
-  padding: 0.75rem;
+  padding: clamp(0.5rem, 2vw, 0.75rem);
   border-radius: 12px;
   transition: all 0.3s ease;
   background: rgba(var(--v-theme-surface), 0.5);
@@ -242,24 +238,5 @@ export default {
 
 .social-link:hover .social-icon {
   color: rgb(var(--v-theme-primary));
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .drawer-header {
-    padding: 1rem;
-  }
-
-  .drawer-image {
-    max-width: 120px;
-  }
-
-  .social-links {
-    gap: 0.5rem;
-  }
-
-  .social-link {
-    padding: 0.5rem;
-  }
 }
 </style>

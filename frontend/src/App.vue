@@ -1,21 +1,17 @@
 <template>
-  <v-app color="background">
-    <core-bar ref="coreBar" color="primary" @toggle-drawer="toggleDrawer" />
-    <v-main :style="mainStyle">
-      <core-drawer
-        v-if="drawerVisible"
-        :visible="drawerVisible"
-        color="surface"
-        @update-width="updateDrawerWidth"
-      />
-      <v-container fluid>
-        <router-view @toggle-drawer="toggleDrawer" />
-      </v-container>
+  <v-app>
+    <core-bar @toggle-drawer="toggleDrawer" />
+
+    <core-drawer v-model="drawerVisible" />
+
+    <v-main>
+      <router-view />
     </v-main>
   </v-app>
 </template>
 
 <script>
+import { useDisplay } from 'vuetify';
 import coreBar from './components/core/Bar.vue';
 import coreDrawer from './components/core/Drawer.vue';
 
@@ -26,32 +22,22 @@ export default {
     coreBar,
     coreDrawer,
   },
-  data: () => ({
-    drawerVisible: true,
-    drawerWidth: null,
-    coreBarHeight: 0,
-  }),
-  computed: {
-    mainStyle() {
-      return {
-        paddingLeft: `${this.drawerWidth}px`,
-      };
-    },
+  setup() {
+    const { mobile } = useDisplay();
+
+    return { mobile };
   },
-  mounted() {
-    this.$nextTick(() => {
-      if (this.$refs.coreBar && this.$refs.coreBar.$el) {
-        this.coreBarHeight = this.$refs.coreBar.$el.offsetHeight;
-      }
-    });
+  data() {
+    return {
+      // Open alongside the content on desktop, collapsed behind the nav icon
+      // on mobile so the drawer never eats into a small viewport. Vuetify's
+      // own resize watcher keeps this in sync when the breakpoint is crossed.
+      drawerVisible: !this.mobile,
+    };
   },
   methods: {
     toggleDrawer() {
       this.drawerVisible = !this.drawerVisible;
-      this.updateDrawerWidth();
-    },
-    updateDrawerWidth(width) {
-      this.drawerWidth = width != undefined ? width : 0;
     },
   },
 };
@@ -63,9 +49,7 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-}
-
-.v-main {
-  padding-left: min(20vw, 200px);
+  /* Keep iOS from inflating text when a phone is rotated to landscape. */
+  -webkit-text-size-adjust: 100%;
 }
 </style>

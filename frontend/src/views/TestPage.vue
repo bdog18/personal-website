@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="pa-4">
     <h1>Test Page</h1>
     <p v-if="message">{{ message }}</p>
     <p v-else>Loading...</p>

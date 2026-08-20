@@ -1,6 +1,6 @@
 <template>
   <v-container fluid class="page-wrapper">
-    <v-row justify="center">
+    <v-row justify="center" no-gutters>
       <v-col
         cols="12"
         :md="maxWidth === 'full' ? '12' : '10'"
@@ -16,7 +16,7 @@
           <!-- Page Content -->
           <div
             class="page-content"
-            :class="{ 'pa-6': padding, 'pa-4': !padding }"
+            :class="padding ? 'page-content--padded' : 'page-content--tight'"
           >
             <slot></slot>
           </div>
@@ -62,13 +62,12 @@ export default {
 
 <style scoped>
 .page-wrapper {
-  padding: 0 0 2rem 0;
-  min-height: 100vh;
-  min-width: auto;
+  padding: var(--page-gutter);
+  padding-bottom: var(--section-gap);
 }
 
 .page-card {
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 
@@ -78,55 +77,38 @@ export default {
     rgba(var(--v-theme-primary), 0.1) 0%,
     rgba(var(--v-theme-secondary), 0.05) 100%
   );
-  padding: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
   text-align: center;
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.12);
 }
 
 .page-title {
-  font-size: 2.5rem !important;
+  font-size: var(--font-page-title) !important;
   font-weight: 700 !important;
+  line-height: 1.2;
   margin-bottom: 0.5rem !important;
   color: rgb(var(--v-theme-on-surface));
+  /* Long titles break rather than forcing the card to scroll sideways. */
+  overflow-wrap: break-word;
 }
 
 .page-subtitle {
-  font-size: 1.125rem !important;
+  font-size: var(--font-page-subtitle) !important;
   opacity: 0.8;
   margin-bottom: 0 !important;
   color: rgb(var(--v-theme-on-surface));
+  overflow-wrap: break-word;
 }
 
 .page-content {
   background-color: rgb(var(--v-theme-surface));
 }
 
-/* Responsive adjustments */
-@media (max-width: 960px) {
-  .page-wrapper {
-    padding: 0 0 1rem 0;
-  }
-
-  .page-header {
-    padding: 1.5rem;
-  }
-
-  .page-title {
-    font-size: 2rem !important;
-  }
-
-  .page-subtitle {
-    font-size: 1rem !important;
-  }
+.page-content--padded {
+  padding: var(--content-padding);
 }
 
-@media (max-width: 600px) {
-  .page-header {
-    padding: 1rem;
-  }
-
-  .page-title {
-    font-size: 1.75rem !important;
-  }
+.page-content--tight {
+  padding: var(--content-padding-tight);
 }
 </style>

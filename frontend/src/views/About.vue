@@ -92,19 +92,23 @@ export default {
 </script>
 
 <style scoped>
+.about-me-text {
+  font-size: var(--font-body);
+}
+
 .about-me-text p {
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem;
   line-height: 1.6;
 }
 
 .image-float-wrapper {
   float: right;
-  margin: 0 0 20px 20px;
+  /* Grows with the column but never dominates a tablet-width page. */
+  width: clamp(180px, 35%, 320px);
+  margin: 0 0 1rem 1.5rem;
   border: 4px solid rgba(var(--v-theme-on-surface), 0.2);
   border-radius: 8px;
   overflow: hidden;
-  width: 50%;
-  height: auto;
   transition: border-color 0.3s ease;
 }
 
@@ -114,12 +118,13 @@ export default {
   display: block;
 }
 
-@media (max-width: 768px) {
+/* Below this the float leaves too little room for a readable line length, so
+   the image goes full width above the text instead. */
+@media (max-width: 720px) {
   .image-float-wrapper {
     float: none;
-    display: block;
-    margin: 0 auto 20px auto;
-    width: 80%;
+    width: min(100%, 320px);
+    margin: 0 auto 1.25rem auto;
   }
 }
 </style>

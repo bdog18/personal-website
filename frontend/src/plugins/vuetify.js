@@ -6,6 +6,13 @@ import 'vuetify/styles';
 import { createVuetify } from 'vuetify';
 
 export default createVuetify({
+  // Vuetify defaults `mobile` to anything under lg (1280px), which would push
+  // small laptops into the collapsed-drawer layout. md (960px) is where this
+  // layout actually runs out of room for a permanent drawer.
+  display: {
+    mobileBreakpoint: 'md',
+  },
+
   theme: {
     defaultTheme: 'light',
     themes: {

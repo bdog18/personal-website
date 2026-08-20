@@ -13,6 +13,7 @@
           download
           prepend-icon="mdi-download"
           size="large"
+          class="download-btn"
         >
           Download Resume (PDF)
         </v-btn>
@@ -172,7 +173,7 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px;
+  padding: var(--content-padding-tight);
 }
 
 .resume-button {
@@ -180,14 +181,19 @@ export default {
   max-width: 800px;
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: var(--section-gap);
+}
+
+.download-btn {
+  max-width: 100%;
+  /* The label is long enough to overflow a narrow phone at size="large". */
+  min-width: 0;
 }
 
 .resume-outer {
   width: 100%;
   display: flex;
   justify-content: center;
-  background-color: var(--bg);
 }
 
 /* Light theme forced for resume content */
@@ -202,17 +208,17 @@ export default {
 .resume-container {
   max-width: 800px;
   width: 100%;
-  padding: 32px;
+  padding: clamp(1rem, 4vw, 2rem);
   font-family: Garamond, GaramondMT, 'Cormorant Garamond', 'EB Garamond';
   background-color: var(--surface);
   color: var(--textPrimary);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 1.25rem;
 }
 
 .resume-container h1 {
-  font-size: 32px;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2rem);
   text-align: center;
   font-weight: bold;
   margin-bottom: 8px;
@@ -222,12 +228,15 @@ export default {
   text-align: center;
   color: var(--textSecondary);
   font-weight: 500;
+  font-size: var(--font-small);
   margin-bottom: 16px;
+  /* Keeps the phone number and location from forcing a horizontal scroll. */
+  overflow-wrap: break-word;
 }
 
 .resume-container h2 {
   border-bottom: 2px solid var(--lineColor);
-  font-size: 14px;
+  font-size: var(--font-small);
   font-weight: bold;
   padding-top: 16px;
   padding-bottom: 4px;
@@ -235,20 +244,29 @@ export default {
   margin-bottom: 12px;
 }
 
-.experience-header {
+/* Employer/date and role/location pairs sit side by side when there is room
+   and stack once the column gets too narrow for both. */
+.experience-header,
+.subtitle-info {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  font-size: 14px;
-  font-weight: bold;
+  gap: 0.15rem 1rem;
+  font-size: var(--font-small);
   margin-bottom: 4px;
 }
 
+.experience-header {
+  font-weight: bold;
+}
+
 .subtitle-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
   font-style: normal;
   margin-bottom: 8px;
+}
+
+.subtitle-info p {
+  margin: 0;
 }
 
 .resume-container ul {
@@ -259,7 +277,7 @@ export default {
 
 .resume-container li {
   margin-bottom: 4px;
-  font-size: 14px;
+  font-size: var(--font-small);
   line-height: 1.4;
 }
 

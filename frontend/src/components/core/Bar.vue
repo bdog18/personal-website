@@ -13,7 +13,7 @@
     </v-app-bar-title>
 
     <template #append>
-      <div class="d-flex align-center pr-4">
+      <div class="d-flex align-center pr-1 pr-sm-4">
         <v-btn
           :icon="themeIcon"
           class="theme-toggle"
@@ -66,6 +66,9 @@ export default {
 
 <style scoped>
 .app-bar {
+  /* The gradient below replaces the bg-primary class, so the on-primary text
+     color it used to bring has to be set here too. */
+  color: rgb(var(--v-theme-on-primary)) !important;
   background: linear-gradient(
     135deg,
     rgb(var(--v-theme-primary)) 0%,
@@ -82,8 +85,9 @@ export default {
 }
 
 .title-text {
-  font-size: 2rem !important;
+  font-size: var(--font-app-title) !important;
   font-weight: 700 !important;
+  white-space: nowrap;
   letter-spacing: 0.5px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
@@ -139,13 +143,6 @@ export default {
 
 .app-bar:hover::before {
   opacity: 1;
-}
-
-/* Responsive adjustments */
-@media (max-width: 600px) {
-  .title-text {
-    font-size: 1.25rem !important;
-  }
 }
 
 /* Light/Dark theme adjustments */
