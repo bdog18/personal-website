@@ -6,7 +6,7 @@ from flask_cors import CORS
 from app.controllers.test_controller import test_bp
 
 
-def create_app(config_name):
+def create_app(config_name: str) -> Flask:
     app = Flask(__name__)
     app.config.from_object(f"config.{config_name}")
 

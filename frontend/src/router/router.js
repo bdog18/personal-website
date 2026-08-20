@@ -22,6 +22,21 @@ const routes = [
   },
 ];
 
+// Smoke-test page for the backend API wiring, registered only by "serve:local".
+// The NODE_ENV half is what webpack statically folds away, so the TestPage chunk
+// is never emitted in a production build; the opt-in half keeps the route off a
+// host that happens to run the dev server (NODE_ENV=development) in production.
+if (
+  process.env.NODE_ENV === 'development' &&
+  process.env.VUE_APP_ENABLE_TEST_ROUTE === 'true'
+) {
+  routes.push({
+    path: '/test',
+    name: 'test',
+    component: () => import('@/views/TestPage.vue'),
+  });
+}
+
 const router = createRouter({
   history: createWebHistory(), // History mode for routing
   routes,
