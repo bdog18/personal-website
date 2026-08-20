@@ -5,5 +5,7 @@
 
 # Binary assets git must never touch.
 *.png binary
+*.jpg binary
+*.jpeg binary
 *.ico binary
 *.pdf binary

@@ -1,7 +1,7 @@
 /**
  * Single source of truth for the rendered resume on the Resume page.
  *
- * Keep this in sync with the PDF in `public/` (see `pdfPath` below) — the page
+ * Keep this in sync with the PDF in `public/` (see `pdfPath` below) - the page
  * shows this data and hands out that file, so they should say the same thing.
  * Sections render in the order listed here.
  */
