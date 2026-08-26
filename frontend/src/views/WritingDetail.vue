@@ -53,6 +53,7 @@
 <script>
 import PageWrapper from '@/components/layout/PageWrapper.vue';
 import { writings } from '@/data/writings';
+import { updateHead } from '@/utils/head';
 
 export default {
   name: 'writing-detail-page',
@@ -70,6 +71,22 @@ export default {
       return writings.find(
         (entry) => entry.id === this.id && entry.status === 'published'
       );
+    },
+  },
+  watch: {
+    // `immediate` covers the initial load; the watcher itself covers
+    // navigating in place from one /writing/:id to another, since Vue
+    // Router reuses this component instance rather than remounting it.
+    writing: {
+      immediate: true,
+      handler(writing) {
+        if (!writing) return;
+        updateHead({
+          title: `${writing.title} | Brenden Runion`,
+          description: writing.summary,
+          path: `/writing/${writing.id}`,
+        });
+      },
     },
   },
 };

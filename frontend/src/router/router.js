@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { updateHead } from '@/utils/head';
 
 const routes = [
   {
@@ -9,32 +10,55 @@ const routes = [
     path: '/about',
     name: 'about',
     component: () => import('@/views/About.vue'),
-    meta: { title: 'Brenden Runion | Full Stack Engineer & Data Scientist' },
+    meta: {
+      title: 'Brenden Runion | Full Stack Engineer & Data Scientist',
+      description:
+        'Brenden Runion is a full stack engineer and data scientist in Denver, Colorado, building data pipelines, ML models, and the applications people use to act on them.',
+    },
   },
   {
     path: '/projects',
     name: 'projects',
     component: () => import('@/views/Projects.vue'),
-    meta: { title: 'Projects | Brenden Runion' },
+    meta: {
+      title: 'Projects | Brenden Runion',
+      description:
+        'Selected projects from Brenden Runion, including a ReAct fact-checking agent evaluated against a RAG baseline and a semantic search engine built over 4.4 million Wikipedia articles.',
+    },
   },
   {
     path: '/resume',
     name: 'resume',
     component: () => import('@/views/Resume.vue'),
-    meta: { title: 'Resume | Brenden Runion' },
+    meta: {
+      title: 'Resume | Brenden Runion',
+      description:
+        "Brenden Runion's resume: full stack engineer and data scientist, five years building Wyoming's statewide behavioral health platform, M.S. in Data Science from the University of Denver.",
+    },
   },
   {
     path: '/writing',
     name: 'writing',
     component: () => import('@/views/Writing.vue'),
-    meta: { title: 'Writing | Brenden Runion' },
+    meta: {
+      title: 'Writing | Brenden Runion',
+      description:
+        'Writeups on the data science and engineering projects Brenden Runion has built - what worked, what failed, and what it cost.',
+    },
   },
   {
     path: '/writing/:id',
     name: 'writing-detail',
     component: () => import('@/views/WritingDetail.vue'),
     props: true,
-    meta: { title: 'Writing | Brenden Runion' },
+    meta: {
+      title: 'Writing | Brenden Runion',
+      description:
+        'Writeups on the data science and engineering projects Brenden Runion has built - what worked, what failed, and what it cost.',
+      // WritingDetail.vue overwrites title/description/OG with the specific
+      // writeup's own text once it resolves - see its `writing` watcher.
+      dynamicHead: true,
+    },
   },
 ];
 
@@ -63,8 +87,19 @@ const router = createRouter({
 });
 
 const DEFAULT_TITLE = 'Brenden Runion';
+const DEFAULT_DESCRIPTION =
+  'Brenden Runion is a full stack engineer and data scientist in Denver, Colorado, building data pipelines, ML models, and the applications people use to act on them.';
+
 router.afterEach((to) => {
-  document.title = to.meta?.title || DEFAULT_TITLE;
+  // /writing/:id owns its own head tags (see WritingDetail.vue) since they
+  // depend on which writeup loaded, not just the route.
+  if (to.meta?.dynamicHead) return;
+
+  updateHead({
+    title: to.meta?.title || DEFAULT_TITLE,
+    description: to.meta?.description || DEFAULT_DESCRIPTION,
+    path: to.path,
+  });
 });
 
 export default router;
