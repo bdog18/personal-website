@@ -85,6 +85,11 @@ export default {
           title: `${writing.title} | Brenden Runion`,
           description: writing.summary,
           path: `/writing/${writing.id}`,
+          ogType: 'article',
+          article: {
+            publishedTime: writing.date,
+            author: 'Brenden Runion',
+          },
         });
       },
     },

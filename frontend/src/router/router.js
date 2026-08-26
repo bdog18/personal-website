@@ -14,6 +14,7 @@ const routes = [
       title: 'Brenden Runion | Full Stack Engineer & Data Scientist',
       description:
         'Brenden Runion is a full stack engineer and data scientist in Denver, Colorado, building data pipelines, ML models, and the applications people use to act on them.',
+      ogType: 'profile',
     },
   },
   {
@@ -24,6 +25,7 @@ const routes = [
       title: 'Projects | Brenden Runion',
       description:
         'Selected projects from Brenden Runion, including a ReAct fact-checking agent evaluated against a RAG baseline and a semantic search engine built over 4.4 million Wikipedia articles.',
+      ogType: 'website',
     },
   },
   {
@@ -34,6 +36,7 @@ const routes = [
       title: 'Resume | Brenden Runion',
       description:
         "Brenden Runion's resume: full stack engineer and data scientist, five years building Wyoming's statewide behavioral health platform, M.S. in Data Science from the University of Denver.",
+      ogType: 'website',
     },
   },
   {
@@ -44,6 +47,7 @@ const routes = [
       title: 'Writing | Brenden Runion',
       description:
         'Writeups on the data science and engineering projects Brenden Runion has built - what worked, what failed, and what it cost.',
+      ogType: 'website',
     },
   },
   {
@@ -99,6 +103,7 @@ router.afterEach((to) => {
     title: to.meta?.title || DEFAULT_TITLE,
     description: to.meta?.description || DEFAULT_DESCRIPTION,
     path: to.path,
+    ogType: to.meta?.ogType || 'website',
   });
 });
 
