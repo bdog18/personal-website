@@ -1,8 +1,9 @@
 <template>
-  <!-- Secondary links deliberately take no `color`: the dark theme's primary
-       (#12429b) sits at roughly 1.4:1 against the card surface, so an outlined
-       primary button all but vanishes there. Inheriting the surface text color
-       stays legible in both themes and keeps the live-demo button dominant. -->
+  <!-- Every link uses `link`, not `primary`: `primary` is tuned for white
+       button text and sits at roughly 1.4:1 against the dark theme's card
+       surface, so an outlined primary button all but vanishes there. `link`
+       is the same blue lifted for legibility directly on a surface - see
+       `@/plugins/vuetify.js`. -->
   <v-card
     class="project-card"
     :class="{ 'project-card--featured': featured }"
@@ -90,7 +91,7 @@
             :href="link.href"
             target="_blank"
             rel="noopener noreferrer"
-            :color="link.primary ? 'primary' : undefined"
+            color="link"
             :variant="link.primary ? 'elevated' : 'outlined'"
             :prepend-icon="link.icon"
             class="action-btn"

@@ -90,7 +90,7 @@ export default {
   align-items: center;
   gap: 0.25rem;
   margin-top: 0.4rem;
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-link));
   font-weight: 600;
   font-size: var(--font-small);
 }

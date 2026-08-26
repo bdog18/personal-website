@@ -1,7 +1,7 @@
 <template>
   <page-wrapper
     title="About Me"
-    subtitle="Engineer and data scientist in Denver - five years building the systems a state health agency runs on"
+    subtitle="Engineer and Data Scientist in Denver - five years building the systems a state health agency runs on"
     max-width="wide"
   >
     <!-- Hero: photo, who I am, and the ways out of this page. -->
@@ -31,7 +31,7 @@
             :href="link.href"
             :target="link.href ? '_blank' : undefined"
             :rel="link.href ? 'noopener noreferrer' : undefined"
-            color="primary"
+            color="link"
             :variant="link.primary ? 'elevated' : 'outlined'"
             :prepend-icon="link.icon"
             class="hero-link"
@@ -99,7 +99,7 @@
       <p class="subtitle-1 mb-4">{{ about.contact.prompt }}</p>
       <v-btn
         :href="`mailto:${about.contact.email}`"
-        color="primary"
+        color="link"
         size="large"
         prepend-icon="mdi-email"
       >
@@ -167,7 +167,7 @@ export default {
 .hero-role {
   font-size: var(--font-page-subtitle);
   font-weight: 600;
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-link));
   margin-top: 0.2rem;
 }
 
@@ -221,7 +221,7 @@ export default {
   font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
   font-weight: 700;
   line-height: 1.2;
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-link));
 }
 
 .fact-label {
@@ -279,7 +279,7 @@ export default {
 
 .focus-icon {
   font-size: 2rem !important;
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-link));
 }
 
 .focus-title {
@@ -305,8 +305,8 @@ export default {
 .tech-chip {
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  background: rgba(var(--v-theme-primary), 0.12);
-  border: 1px solid rgba(var(--v-theme-primary), 0.3);
+  background: rgba(var(--v-theme-link), 0.12);
+  border: 1px solid rgba(var(--v-theme-link), 0.3);
   font-size: 0.75rem;
   line-height: 1.5;
   white-space: nowrap;
@@ -330,7 +330,7 @@ export default {
 }
 
 .currently-icon {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-link));
   font-size: 1.25rem !important;
   /* Nudges the chevron onto the text baseline of the first line. */
   margin-top: 0.15rem;

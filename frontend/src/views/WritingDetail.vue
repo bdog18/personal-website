@@ -34,6 +34,12 @@
         {{ paragraph }}
       </p>
     </section>
+
+    <div class="back-link">
+      <v-btn to="/writing" variant="outlined" prepend-icon="mdi-arrow-left">
+        Back to Writing
+      </v-btn>
+    </div>
   </page-wrapper>
 
   <page-wrapper v-else title="Not found" max-width="normal">
@@ -50,6 +56,9 @@ import { writings } from '@/data/writings';
 
 export default {
   name: 'writing-detail-page',
+  components: {
+    PageWrapper,
+  },
   props: {
     id: {
       type: String,
@@ -82,7 +91,7 @@ export default {
   align-items: center;
   gap: 0.3rem;
   font-size: var(--font-small);
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-link));
   text-decoration: none;
   margin-bottom: var(--section-gap);
 }
@@ -112,5 +121,12 @@ export default {
 
 .prose:last-child {
   margin-bottom: 0;
+}
+
+.back-link {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--content-padding-tight);
+  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.12);
 }
 </style>

@@ -203,7 +203,7 @@ export default {
 }
 
 .nav-item:hover .nav-text {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-link));
   font-weight: 600;
 }
 
@@ -241,6 +241,6 @@ export default {
 }
 
 .social-link:hover .social-icon {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-link));
 }
 </style>

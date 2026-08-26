@@ -8,7 +8,7 @@
     <div class="resume-wrapper">
       <div class="resume-button">
         <v-btn
-          color="primary"
+          color="link"
           :href="resume.pdfPath"
           download
           prepend-icon="mdi-download"

@@ -4,9 +4,14 @@
     subtitle="Things I've built end to end - two of them are running live, so you can try them right now"
     max-width="wide"
   >
-    <!-- Featured project: full width, above the grid. -->
-    <section v-if="featuredProject" class="featured-section">
-      <project-card :project="featuredProject" featured />
+    <!-- Featured projects: full width, above the grid. -->
+    <section v-if="featuredProjects.length" class="featured-section">
+      <project-card
+        v-for="project in featuredProjects"
+        :key="project.id"
+        :project="project"
+        featured
+      />
     </section>
 
     <!-- Everything else -->
@@ -32,7 +37,7 @@
       </p>
       <v-btn
         href="mailto:brendenrunion@gmail.com"
-        color="primary"
+        color="link"
         size="large"
         prepend-icon="mdi-email"
       >
@@ -59,8 +64,8 @@ export default {
     };
   },
   computed: {
-    featuredProject() {
-      return this.projects.find((project) => project.featured);
+    featuredProjects() {
+      return this.projects.filter((project) => project.featured);
     },
     otherProjects() {
       return this.projects.filter((project) => !project.featured);
@@ -71,6 +76,9 @@ export default {
 
 <style scoped>
 .featured-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
   margin-bottom: var(--section-gap);
 }
 
