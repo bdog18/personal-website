@@ -172,6 +172,55 @@ export const projects = [
     ],
   },
   {
+    id: 'misinfo-agent',
+    title: 'Fact-Checking Agent',
+    subtitle: 'A ReAct agent vs. a single-shot RAG baseline, on 58 real claims',
+    featured: false,
+    status: { label: 'Completed', tone: 'success' },
+    cover: {
+      icon: 'mdi-shield-search',
+      gradient:
+        'linear-gradient(135deg, #14251c 0%, #2f7a4f 55%, #9ccc65 100%)',
+    },
+    description:
+      'An LLM agent that investigates a claim end to end - it plans its own fact-check, deciding what to search, which sources to trust, and when it has gathered enough evidence, then produces a verdict with a full reasoning trace. Evaluated head-to-head against a single-shot RAG baseline (same tools, one search, one answer, no loop) over 58 real claims with PolitiFact-sourced ground truth, to answer one question: does agentic autonomy earn its cost, or does it just add latency and expense without matching quality?',
+    technologies: [
+      'Python',
+      'Anthropic API',
+      'ReAct Agents',
+      'Tavily',
+      'Gradio',
+      'Docker',
+    ],
+    metrics: [
+      { value: '89.4%', label: 'Agent accuracy on finished investigations' },
+      { value: '75.9%', label: 'Single-shot baseline accuracy' },
+      { value: '58', label: 'Real claims evaluated, PolitiFact ground truth' },
+      { value: '~34x', label: 'Cost per claim vs. the baseline' },
+    ],
+    features: [
+      "ReAct loop - reason, act, observe - over search, page fetch, source-credibility, and claim-comparison tools, capped at 15 steps and gated by a submit-verdict tool the agent can't call without evidence",
+      'That guardrail is a double-edged sword: it drives the accuracy edge over the baseline, but also causes 19% of investigations to hit the step cap with no verdict, scored as automatically wrong',
+      'Root-caused the stall: true claims get stuck most often (26.3%) because the guardrail demands disconfirming evidence that, for a true claim, may not exist to find',
+      '~485-domain source credibility and bias table backing the agent’s own source-assessment tool',
+      'Resumable eval harness scoring accuracy, evidence-seeking behavior, cost, and failure attribution against real Anthropic and Tavily API calls, not mocks',
+    ],
+    links: [
+      {
+        label: 'Try the Live Demo',
+        href: 'https://misinfo-agent.brendenrunion.com',
+        icon: 'mdi-open-in-new',
+        primary: true,
+      },
+      {
+        label: 'View Code',
+        href: 'https://github.com/bdog18/misinfo-agent',
+        icon: 'mdi-github',
+        primary: false,
+      },
+    ],
+  },
+  {
     id: 'asl-fingerspelling-classifier',
     title: 'ASL Fingerspelling Classifier',
     subtitle: 'CNN recognition of the American Sign Language alphabet',

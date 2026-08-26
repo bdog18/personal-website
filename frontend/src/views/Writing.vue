@@ -32,7 +32,7 @@ export default {
   },
   data() {
     return {
-      writings,
+      writings: writings.filter((entry) => entry.status === 'published'),
     };
   },
 };

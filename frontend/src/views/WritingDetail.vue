@@ -58,7 +58,9 @@ export default {
   },
   computed: {
     writing() {
-      return writings.find((entry) => entry.id === this.id);
+      return writings.find(
+        (entry) => entry.id === this.id && entry.status === 'published'
+      );
     },
   },
 };

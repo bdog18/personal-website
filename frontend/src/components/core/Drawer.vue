@@ -82,6 +82,10 @@ export default {
         title: 'Resume',
         link: '/resume',
       },
+      {
+        title: 'Writing',
+        link: '/writing',
+      },
     ],
     socialItems: [
       {

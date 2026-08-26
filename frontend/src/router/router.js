@@ -23,23 +23,19 @@ const routes = [
     component: () => import('@/views/Resume.vue'),
     meta: { title: 'Resume | Brenden Runion' },
   },
-  // Writing / Notes section - scaffolded in @/data/writings, @/views/Writing.vue,
-  // and @/views/WritingDetail.vue, but not wired up yet. Uncomment once there is
-  // at least one non-draft entry in @/data/writings, and add a nav link
-  // alongside About/Projects/Resume in Drawer.vue.
-  // {
-  //   path: '/writing',
-  //   name: 'writing',
-  //   component: () => import('@/views/Writing.vue'),
-  //   meta: { title: 'Writing | Brenden Runion' },
-  // },
-  // {
-  //   path: '/writing/:id',
-  //   name: 'writing-detail',
-  //   component: () => import('@/views/WritingDetail.vue'),
-  //   props: true,
-  //   meta: { title: 'Writing | Brenden Runion' },
-  // },
+  {
+    path: '/writing',
+    name: 'writing',
+    component: () => import('@/views/Writing.vue'),
+    meta: { title: 'Writing | Brenden Runion' },
+  },
+  {
+    path: '/writing/:id',
+    name: 'writing-detail',
+    component: () => import('@/views/WritingDetail.vue'),
+    props: true,
+    meta: { title: 'Writing | Brenden Runion' },
+  },
 ];
 
 // Smoke-test page for the backend API wiring, registered only by "serve:local".
