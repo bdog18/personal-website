@@ -1,7 +1,7 @@
 <template>
   <page-wrapper
     title="Projects"
-    subtitle="Things I've built end to end - two of them are running live, so you can try them right now"
+    subtitle="Things I've built end to end - three of them are running live, so you can try them right now"
     max-width="wide"
   >
     <!-- Featured projects: full width, above the grid. -->
@@ -39,7 +39,7 @@
         href="mailto:brendenrunion@gmail.com"
         color="link"
         size="large"
-        prepend-icon="mdi-email"
+        prepend-icon="$email"
       >
         Get In Touch
       </v-btn>

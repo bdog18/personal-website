@@ -91,17 +91,17 @@ export default {
     socialItems: [
       {
         link: 'https://github.com/bdog18',
-        icon: 'mdi-github',
+        icon: '$github',
         label: 'GitHub',
       },
       {
         link: 'https://www.linkedin.com/in/brenden-runion',
-        icon: 'mdi-linkedin',
+        icon: '$linkedin',
         label: 'LinkedIn',
       },
       {
         link: 'mailto:brendenrunion@gmail.com',
-        icon: 'mdi-email',
+        icon: '$email',
         label: 'Email',
       },
     ],

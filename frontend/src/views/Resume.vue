@@ -11,7 +11,7 @@
           color="link"
           :href="resume.pdfPath"
           download
-          prepend-icon="mdi-download"
+          prepend-icon="$download"
           size="large"
           class="download-btn"
         >

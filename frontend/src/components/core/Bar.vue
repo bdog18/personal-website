@@ -53,7 +53,7 @@ export default {
       return this.theme.global.name.value === 'dark';
     },
     themeIcon() {
-      return this.isDark ? 'mdi-weather-night' : 'mdi-weather-sunny';
+      return this.isDark ? '$weather-night' : '$weather-sunny';
     },
   },
   methods: {

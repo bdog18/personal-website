@@ -18,7 +18,7 @@
         <h2 class="hero-name">{{ about.hero.name }}</h2>
         <p class="hero-role">{{ about.hero.role }}</p>
         <p class="hero-location">
-          <v-icon class="hero-location-icon">mdi-map-marker</v-icon>
+          <v-icon class="hero-location-icon">$map-marker</v-icon>
           {{ about.hero.location }}
         </p>
         <p class="hero-tagline">{{ about.hero.tagline }}</p>
@@ -88,7 +88,7 @@
       <h3 class="section-heading">Right Now</h3>
       <ul class="currently-list">
         <li v-for="item in about.currently" :key="item">
-          <v-icon class="currently-icon">mdi-chevron-right</v-icon>
+          <v-icon class="currently-icon">$chevron-right</v-icon>
           <span>{{ item }}</span>
         </li>
       </ul>
@@ -101,7 +101,7 @@
         :href="`mailto:${about.contact.email}`"
         color="link"
         size="large"
-        prepend-icon="mdi-email"
+        prepend-icon="$email"
       >
         Get In Touch
       </v-btn>

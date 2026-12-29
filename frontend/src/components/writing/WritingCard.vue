@@ -17,7 +17,7 @@
 
       <span class="writing-cta">
         Read the full writeup
-        <v-icon class="writing-cta-icon">mdi-arrow-right</v-icon>
+        <v-icon class="writing-cta-icon">$arrow-right</v-icon>
       </span>
     </div>
   </v-card>

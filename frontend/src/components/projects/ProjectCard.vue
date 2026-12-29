@@ -29,7 +29,7 @@
         <v-icon v-else class="cover-icon">{{ project.cover.icon }}</v-icon>
 
         <div v-if="featured" class="featured-badge">
-          <v-icon class="featured-badge-icon">mdi-star-four-points</v-icon>
+          <v-icon class="featured-badge-icon">$star-four-points</v-icon>
           <span>Featured Project</span>
         </div>
 
