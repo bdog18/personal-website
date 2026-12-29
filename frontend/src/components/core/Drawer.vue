@@ -39,6 +39,7 @@
         v-for="(item, index) in socialItems"
         :key="index"
         :href="item.link"
+        :aria-label="item.label"
         :target="
           item.link.includes('github.com') || item.link.includes('linkedin.com')
             ? '_blank'
@@ -91,14 +92,17 @@ export default {
       {
         link: 'https://github.com/bdog18',
         icon: 'mdi-github',
+        label: 'GitHub',
       },
       {
         link: 'https://www.linkedin.com/in/brenden-runion',
         icon: 'mdi-linkedin',
+        label: 'LinkedIn',
       },
       {
         link: 'mailto:brendenrunion@gmail.com',
         icon: 'mdi-email',
+        label: 'Email',
       },
     ],
   }),

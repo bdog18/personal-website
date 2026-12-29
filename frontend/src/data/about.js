@@ -91,7 +91,7 @@ export const about = {
       icon: 'mdi-application-brackets-outline',
       title: 'Full Stack Engineering',
       description:
-        'Web applications wired to those pipelines end to end, from the schema through the API to the interface. This site included - Vue 3 and Vuetify on a Flask backend.',
+        'Web applications wired to those pipelines end to end, from the schema through the API to the interface. This site included, built with Vue 3 and Vuetify.',
       technologies: [
         '.NET',
         'Vue.js',

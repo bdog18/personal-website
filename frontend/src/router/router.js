@@ -64,6 +64,14 @@ const routes = [
       dynamicHead: true,
     },
   },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('@/views/NotFound.vue'),
+    meta: {
+      title: 'Page not found | Brenden Runion',
+    },
+  },
 ];
 
 // Smoke-test page for the backend API wiring, registered only by "serve:local".
