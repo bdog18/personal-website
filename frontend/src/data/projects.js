@@ -86,7 +86,12 @@ export const projects = [
       title: 'Search ranking quality (MRR)',
       max: 1,
       rows: [
-        { label: 'With reranking', value: 0.79, display: '0.79', result: true },
+        {
+          label: 'With reranking',
+          value: 0.795,
+          display: '0.795',
+          result: true,
+        },
         {
           label: 'Without reranking',
           value: 0.38,
@@ -109,13 +114,12 @@ export const projects = [
     ],
     metrics: [
       { value: '4.4M', label: 'Articles indexed' },
-      { value: '0.795', label: 'MRR' },
       { value: '0.703', label: 'Top-1 accuracy' },
     ],
     features: [
       'Paragraph-level embeddings served from a FAISS IVF-PQ index, with SQLite metadata written alongside it under a manifest so index and metadata cannot silently drift apart',
       'Retrieval pipeline: FAISS candidates → cosine rerank → per-article dedupe → heuristic rerank on title match and backlink authority',
-      'Heuristic reranking alone lifted MRR from 0.38 to 0.79 - a larger gain than any change to the model itself',
+      'Heuristic reranking alone lifted MRR from 0.38 to 0.795 - a larger gain than any change to the model itself',
       'Fine-tuning post-mortem found 40% of extracted paragraphs were structural noise and 66% of mined hard negatives were more relevant than the positives they were paired against',
       'Typer CLI and Pydantic config throughout, with a Dockerised Gradio app for the hosted demo',
     ],

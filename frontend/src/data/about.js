@@ -11,8 +11,8 @@
 export const about = {
   hero: {
     name: 'Brenden Runion',
-    headline: 'I build the data systems a state health agency runs on',
-    role: 'Full Stack Engineer & Data Scientist',
+    headline: 'Data scientist who can build the whole system',
+    role: 'Data Scientist & Full Stack Engineer',
     location: 'Denver, Colorado',
     tagline:
       'I build the pipelines that move healthcare data, the models that make sense of it, and the applications people actually use to act on it.',

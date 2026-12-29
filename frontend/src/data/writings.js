@@ -129,7 +129,7 @@ export const writings = [
       {
         heading: 'The fix',
         paragraphs: [
-          'TODO: What you did instead - the heuristic reranking pipeline (cosine rerank, per-article dedupe, title-match/backlink authority) that took MRR from 0.38 to 0.79, a bigger gain than any change to the model.',
+          'TODO: What you did instead - the heuristic reranking pipeline (cosine rerank, per-article dedupe, title-match/backlink authority) that took MRR from 0.38 to 0.795, a bigger gain than any change to the model.',
         ],
       },
       {

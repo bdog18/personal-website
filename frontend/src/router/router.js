@@ -11,7 +11,7 @@ const routes = [
     name: 'about',
     component: () => import('@/views/About.vue'),
     meta: {
-      title: 'Brenden Runion | Full Stack Engineer & Data Scientist',
+      title: 'Brenden Runion | Data Scientist & Full Stack Engineer',
       description:
         'Brenden Runion is a full stack engineer and data scientist in Denver, Colorado, building data pipelines, ML models, and the applications people use to act on them.',
       ogType: 'profile',
