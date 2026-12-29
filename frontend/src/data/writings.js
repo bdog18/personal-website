@@ -7,7 +7,7 @@
  * Live as of the misinfo-agent writeup - the `/writing` and `/writing/:id`
  * routes are wired up in `@/router/router.js` and linked from Drawer.vue.
  * `Writing.vue` and `WritingDetail.vue` both filter to `status: 'published'`,
- * so a `draft` entry (like the one below) is safe to leave half-finished
+ * so a `draft` entry is safe to leave half-finished
  * here - it just won't render anywhere on the live site until flipped.
  *
  * Shape of an entry:
@@ -99,43 +99,75 @@ export const writings = [
   },
   {
     id: 'semantic-search-postmortem',
-    title: 'TODO: e.g. "The Fine-Tune That Lost, and Why That Was the Interesting Result"',
-    subtitle: 'TODO: one-line hook for the list card',
-    date: '',
-    status: 'draft',
-    readTime: '',
+    title: 'Why My Fine-Tuned Search Model Didn’t Beat the Off-the-Shelf One',
+    subtitle:
+      'Two thirds of my training examples were backwards. Fixing them still wasn’t enough.',
+    date: '2026-12-29',
+    status: 'published',
+    readTime: '5 min read',
     relatedProject: 'semantic-wiki-search',
     summary:
-      'TODO: 1-2 sentences - a fine-tuned retrieval model lost to the off-the-shelf baseline, and instrumenting why turned up an inverted training signal.',
+      'I fine-tuned a search model on Wikipedia and expected it to beat the general-purpose one it started from. It didn’t. The reasons were in the training data and the way I was measuring progress, and the biggest improvement came from somewhere else entirely.',
     sections: [
       {
         heading: 'The setup',
         paragraphs: [
-          'TODO: What you built and what you expected fine-tuning to do - beat the off-the-shelf SentenceTransformers baseline on MRR.',
+          'I built a search engine over English Wikipedia: 4.4 million articles, split into 42 million paragraphs, each turned into a vector so that a question can be matched to text by meaning instead of by keywords. The vectors came from all-MiniLM-L6-v2, a small, free, off-the-shelf model.',
+          'Then I fine-tuned that model on Wikipedia itself. I expected the result to win. The original is a general-purpose model, and mine would be trained on the same articles it had to search.',
+          'To compare them I used 155 hand-labeled queries, each with a list of the articles that count as correct. The main score is mean reciprocal rank, or MRR: 1.0 means a correct article always comes first, 0.5 is what you get if it always comes second.',
         ],
       },
       {
         heading: 'The result',
         paragraphs: [
-          'TODO: It did not. State the numbers plainly (baseline vs. fine-tuned MRR/top-1).',
+          'Fine-tuning didn’t help. On search alone, the off-the-shelf model scored 0.377 and the fine-tuned model 0.375, which is a tie. With the full pipeline, including the reranking step described below, the off-the-shelf model scored 0.795 and the fine-tuned one 0.744. With only 155 queries, a gap smaller than about 0.06 could be chance, so I can’t claim the fine-tuned model is worse from those numbers. What I can say is that I found no improvement.',
+          'A second test was clearer. I scored the model at several points during training, on a smaller and easier search task. Before any training it scored 0.975. After 400 steps it was at 0.945, and after 8,000 steps it was at 0.912. No checkpoint beat the model I started with.',
         ],
       },
       {
-        heading: 'The investigation',
+        heading: 'Ruling out ordinary bugs',
         paragraphs: [
-          'TODO: This is the part the project card compresses into two bullets - expand it. How did you first suspect the training signal rather than the architecture? What did you look at first, what was misleading, what actually surfaced the 40% structural noise in extracted paragraphs and the 66% of mined hard negatives that were more relevant than their paired positives?',
+          'Those are the final numbers. The early ones were far worse, and it took several fixes to get to a fair comparison.',
+          'The first fine-tuned model collapsed and returned incoherent results, because the loss function I had picked could never be satisfied by this kind of model. My evaluation also had a bug: it encoded every query with the original model, even when searching the fine-tuned model’s index. With both of those fixed, fine-tuning scored 0.01 against 0.29 for the original. One cause was that training examples from the same article sat next to each other, and the new loss function treated them as wrong answers for one another. I shuffled the data.',
+          'Each of these was a real bug. None of them was the whole problem.',
         ],
       },
       {
-        heading: 'The fix',
+        heading: 'The training data was backwards',
         paragraphs: [
-          'TODO: What you did instead - the heuristic reranking pipeline (cosine rerank, per-article dedupe, title-match/backlink authority) that took MRR from 0.38 to 0.795, a bigger gain than any change to the model.',
+          'Each training example has three parts: a starting text, a passage that should match it, and a passage that shouldn’t. The third one matters most when it is hard, meaning similar to the right answer but wrong. I found hard ones by taking the starting text’s ten nearest neighbors and dropping any from the same article or a linked one.',
+          'In a collection of 42 million paragraphs, the ten nearest neighbors are usually good answers. For the article on Basel SBB railway station, one of my "wrong" passages began "Basel SBB railway station was originally known as the Centralbahnhof."',
+          'I measured 3,000 examples. In 66% of them, the passage marked wrong was more similar to the starting text than the passage marked right. Those examples were teaching the model to push good answers down. Choosing passages ranked 1,000th to 2,000th instead of the top ten cut that to 38%.',
+          'The text had its own problem. About 40% of the "paragraphs" were not paragraphs at all, mostly leftover section headings and repeated article titles. "History." appeared 8,613 times in a sample of about 199,000 articles. These fragments could win a search: asking for the history of the Roman Empire returned a result that said only "History of the Roman Empire."',
         ],
       },
       {
-        heading: 'What I would do differently',
+        heading: 'The score that hid it',
         paragraphs: [
-          'TODO: Short, honest close - what you would check earlier next time, what this changed about how you approach fine-tuning vs. off-the-shelf models.',
+          'During training I was watching the wrong number. I tracked how often the model ranked the right passage above the wrong one, using examples set aside from the same data. In one long run that score climbed from 0.69 to 0.89 while the real search score fell to 0.16.',
+          'The test examples had the same flaw as the training examples, so a model that learned the flaw well scored well. I replaced that check with one that runs real queries against a sample of the collection.',
+        ],
+      },
+      {
+        heading: 'Why it still didn’t win',
+        paragraphs: [
+          'The scores in the results section come after all of these fixes. Fine-tuning no longer wrecked the search results, but it still didn’t improve them. I see two likely reasons.',
+          'The first is that I trained for a different task than the one I tested. Training taught the model to match a title to paragraphs from that same article. The test asks a question and expects a set of related articles, about four on average. The links between articles would have been a better guide: 96.5% of the related articles in my test set can be reached through the main article’s links. I had that data and used it only to filter out bad examples.',
+          'The second is that the off-the-shelf model was already trained for search, on about a billion text pairs. That is a hard starting point to improve on with examples generated by simple rules from one source.',
+        ],
+      },
+      {
+        heading: 'What did work',
+        paragraphs: [
+          'The biggest gain came from a few simple rules applied after the search. The system takes the closest matches, keeps the best paragraph from each article, then moves an article up if its title matches the query or if many other articles link to it. That took MRR from 0.38 to 0.795 with no training at all, a larger gain than any change I made to the model.',
+          'One caution: I didn’t record how I chose the weights for those rules, and I haven’t tested them on a separate set of queries. If they happen to suit these 155, then 0.795 is a little optimistic.',
+        ],
+      },
+      {
+        heading: 'What I’d do differently',
+        paragraphs: [
+          'I would start with more test queries. With 155, I can’t detect an improvement smaller than about 0.06, so a modest gain from fine-tuning could have been there and I would not have been able to see it.',
+          'I would also go back to building a custom transformer. I wrote a first version for this project and set it aside when fine-tuning fell short. I still want to know whether a model designed for this one task can beat an off-the-shelf one, and with a larger test set I could trust the answer.',
         ],
       },
     ],
