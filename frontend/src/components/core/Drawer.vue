@@ -10,7 +10,7 @@
     <div class="drawer-header">
       <div class="image-container">
         <v-img
-          :src="require('@/assets/brenden_zoom.png')"
+          :src="require('@/assets/brenden_zoom.jpg')"
           :aspect-ratio="1"
           :cover="true"
           class="drawer-image"

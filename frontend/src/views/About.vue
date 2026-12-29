@@ -8,7 +8,7 @@
     <section class="hero">
       <div class="hero-image-wrapper">
         <v-img
-          :src="require('@/assets/brenden1.png')"
+          :src="require('@/assets/brenden1.jpg')"
           alt="Brenden Runion"
           class="hero-image"
         />
