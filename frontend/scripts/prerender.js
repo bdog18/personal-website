@@ -20,7 +20,10 @@ const puppeteer = require('puppeteer');
 
 const DIST_DIR = path.join(__dirname, '..', 'dist');
 const SITE_URL = 'https://brendenrunion.com';
+// Add new pages here: the Caddyfile answers 404 for any route without a file.
 const STATIC_ROUTES = ['/', '/about', '/projects', '/resume', '/writing'];
+// Matches no route, so it renders the not-found view. Served for bad addresses.
+const NOT_FOUND_ROUTE = '/404';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -40,8 +43,8 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json',
 };
 
-// Minimal static file server with SPA fallback to index.html, mirroring how
-// Caddy serves dist/ in production (see RAILPACK_SPA_OUTPUT_DIR).
+// Minimal static file server with SPA fallback to index.html, so routes render
+// before their own files exist. Production uses the Caddyfile instead.
 function startServer(rootDir) {
   const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent(req.url.split('?')[0]);
@@ -62,6 +65,7 @@ function startServer(rootDir) {
 
 function outputPathFor(route) {
   if (route === '/') return path.join(DIST_DIR, 'index.html');
+  if (route === NOT_FOUND_ROUTE) return path.join(DIST_DIR, '404.html');
   return path.join(DIST_DIR, route.slice(1), 'index.html');
 }
 
@@ -128,7 +132,7 @@ async function main() {
     const routes = [...STATIC_ROUTES, ...writingRoutes];
     console.log(`Prerendering ${routes.length} routes: ${routes.join(', ')}`);
 
-    for (const route of routes) {
+    for (const route of [...routes, NOT_FOUND_ROUTE]) {
       const html = await renderRoute(page, baseUrl, route);
       const outPath = outputPathFor(route);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
