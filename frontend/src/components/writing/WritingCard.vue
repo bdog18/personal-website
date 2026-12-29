@@ -1,26 +1,13 @@
 <template>
-  <v-card class="writing-card" elevation="4" hover :to="`/writing/${writing.id}`">
-    <div class="writing-body">
-      <div class="writing-meta">
-        <span v-if="writing.date" class="writing-date">{{ writing.date }}</span>
-        <span v-if="writing.date && writing.readTime" class="writing-dot"
-          >&middot;</span
-        >
-        <span v-if="writing.readTime" class="writing-read-time">{{
-          writing.readTime
-        }}</span>
-      </div>
-
-      <h3 class="writing-title">{{ writing.title }}</h3>
-      <p class="writing-subtitle">{{ writing.subtitle }}</p>
-      <p class="writing-summary">{{ writing.summary }}</p>
-
-      <span class="writing-cta">
-        Read the full writeup
-        <v-icon class="writing-cta-icon">$arrow-right</v-icon>
-      </span>
-    </div>
-  </v-card>
+  <router-link :to="`/writing/${writing.id}`" class="writing">
+    <p class="writing-meta muted">
+      {{ [writing.date, writing.readTime].filter(Boolean).join(' · ') }}
+    </p>
+    <h2 class="writing-title">{{ writing.title }}</h2>
+    <p class="muted">{{ writing.subtitle }}</p>
+    <p class="writing-summary">{{ writing.summary }}</p>
+    <span class="writing-cta">Read the full writeup</span>
+  </router-link>
 </template>
 
 <script>
@@ -37,71 +24,39 @@ export default {
 </script>
 
 <style scoped>
-.writing-card {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-card);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.writing-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15) !important;
-}
-
-.writing-body {
-  display: flex;
-  flex-direction: column;
+.writing {
+  display: grid;
   gap: 0.5rem;
-  padding: var(--content-padding);
+  padding: clamp(1.5rem, 4vw, 2rem) 0;
+  border-top: var(--hairline);
+  line-height: 1.6;
+  color: inherit;
+  text-decoration: none;
 }
 
 .writing-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: var(--font-small);
-  opacity: 0.7;
+  font-size: var(--font-meta);
 }
 
 .writing-title {
   font-size: var(--font-card-title);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.3;
   overflow-wrap: break-word;
+  transition: color var(--ease);
 }
 
-.writing-subtitle {
-  font-size: var(--font-small);
-  font-weight: 500;
-  opacity: 0.8;
+.writing:hover .writing-title {
+  color: rgb(var(--v-theme-link));
 }
 
 .writing-summary {
-  font-size: var(--font-body);
-  line-height: 1.6;
+  margin-top: 0.25rem;
 }
 
 .writing-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
   color: rgb(var(--v-theme-link));
-  font-weight: 600;
-  font-size: var(--font-small);
-}
-
-.writing-cta-icon {
-  font-size: 1rem !important;
-}
-
-@media (hover: none) {
-  .writing-card:hover {
-    transform: none;
-  }
 }
 </style>

@@ -1,10 +1,5 @@
 <template>
-  <page-wrapper
-    title="Resume"
-    subtitle="Download my resume or view it below"
-    max-width="wide"
-    :padding="false"
-  >
+  <page-wrapper title="Resume" subtitle="Download my resume or view it below">
     <div class="resume-wrapper">
       <div class="resume-button">
         <v-btn
@@ -13,6 +8,7 @@
           download
           prepend-icon="$download"
           size="large"
+          variant="flat"
           class="download-btn"
         >
           Download Resume (PDF)
@@ -86,7 +82,6 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--content-padding-tight);
 }
 
 .resume-button {
@@ -94,7 +89,7 @@ export default {
   max-width: 800px;
   display: flex;
   justify-content: flex-start;
-  margin-bottom: var(--section-gap);
+  margin-bottom: 1.5rem;
 }
 
 .download-btn {
@@ -114,7 +109,7 @@ export default {
   --bg: #ffffff;
   --surface: #f9fafb;
   --textPrimary: #212121;
-  --textSecondary: #757575;
+  --textSecondary: #616161;
   --lineColor: #181818;
 }
 
@@ -122,10 +117,10 @@ export default {
   max-width: 800px;
   width: 100%;
   padding: clamp(1rem, 4vw, 2rem);
-  font-family: Garamond, GaramondMT, 'Cormorant Garamond', 'EB Garamond';
+  font-family: Garamond, GaramondMT, 'Cormorant Garamond', 'EB Garamond', serif;
   background-color: var(--surface);
   color: var(--textPrimary);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: var(--hairline);
   border-radius: 8px;
   margin-bottom: 1.25rem;
 }

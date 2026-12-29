@@ -1,44 +1,26 @@
 <template>
   <v-app>
-    <core-bar @toggle-drawer="toggleDrawer" />
-
-    <core-drawer v-model="drawerVisible" />
+    <core-bar />
 
     <v-main>
-      <router-view />
+      <div class="shell">
+        <router-view />
+        <core-footer />
+      </div>
     </v-main>
   </v-app>
 </template>
 
 <script>
-import { useDisplay } from 'vuetify';
-import coreBar from './components/core/Bar.vue';
-import coreDrawer from './components/core/Drawer.vue';
+import CoreBar from './components/core/Bar.vue';
+import CoreFooter from './components/core/Footer.vue';
 
 export default {
   name: 'app',
 
   components: {
-    coreBar,
-    coreDrawer,
-  },
-  setup() {
-    const { mobile } = useDisplay();
-
-    return { mobile };
-  },
-  data() {
-    return {
-      // Open alongside the content on desktop, collapsed behind the nav icon
-      // on mobile so the drawer never eats into a small viewport. Vuetify's
-      // own resize watcher keeps this in sync when the breakpoint is crossed.
-      drawerVisible: !this.mobile,
-    };
-  },
-  methods: {
-    toggleDrawer() {
-      this.drawerVisible = !this.drawerVisible;
-    },
+    CoreBar,
+    CoreFooter,
   },
 };
 </script>
@@ -51,5 +33,13 @@ body {
   height: 100%;
   /* Keep iOS from inflating text when a phone is rotated to landscape. */
   -webkit-text-size-adjust: 100%;
+}
+
+/* Keeps the footer at the bottom of the window on short pages. */
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--bar-height));
+  min-height: calc(100dvh - var(--bar-height));
 }
 </style>

@@ -11,34 +11,19 @@
 export const about = {
   hero: {
     name: 'Brenden Runion',
+    headline: 'I build the data systems a state health agency runs on',
     role: 'Full Stack Engineer & Data Scientist',
     location: 'Denver, Colorado',
     tagline:
       'I build the pipelines that move healthcare data, the models that make sense of it, and the applications people actually use to act on it.',
-    // `to` routes internally; `href` opens externally. `primary` gets the
-    // filled button, so keep exactly one.
+    // `primary` gets the filled button, so keep exactly one.
     links: [
-      {
-        label: 'See My Projects',
-        to: '/projects',
-        icon: '$rocket-launch-outline',
-        primary: true,
-      },
-      { label: 'Resume', to: '/resume', icon: '$file-document-outline' },
-      {
-        label: 'GitHub',
-        href: 'https://github.com/bdog18',
-        icon: '$github',
-      },
-      {
-        label: 'LinkedIn',
-        href: 'https://www.linkedin.com/in/brenden-runion',
-        icon: '$linkedin',
-      },
+      { label: 'See projects', to: '/projects', primary: true },
+      { label: 'Resume', to: '/resume' },
     ],
   },
 
-  // Short stat tiles, mirroring the ones on the project cards.
+  // The row of figures under the introduction.
   facts: [
     {
       value: '5 yrs',
@@ -58,7 +43,6 @@ export const about = {
 
   focusAreas: [
     {
-      icon: '$brain',
       title: 'Machine Learning & Data Science',
       description:
         'Supervised models, NLP and embedding-based retrieval, and evaluation I actually trust - cross-validation, ablations, and error analysis rather than one headline metric.',
@@ -73,7 +57,6 @@ export const about = {
       ],
     },
     {
-      icon: '$database-cog',
       title: 'Data Engineering',
       description:
         'HIPAA-compliant ingestion pipelines, schema design that holds up across multiple programs, and query tuning on datasets large enough that the indexing strategy decides whether a report finishes at all.',
@@ -88,7 +71,6 @@ export const about = {
       ],
     },
     {
-      icon: '$application-brackets-outline',
       title: 'Full Stack Engineering',
       description:
         'Web applications wired to those pipelines end to end, from the schema through the API to the interface. This site included, built with Vue 3 and Vuetify.',
@@ -113,6 +95,14 @@ export const about = {
   contact: {
     prompt: 'Hiring, collaborating, or just want to talk shop?',
     email: 'brendenrunion@gmail.com',
+    // Shown in the footer of every page.
+    links: [
+      { label: 'GitHub', href: 'https://github.com/bdog18' },
+      {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/brenden-runion',
+      },
+    ],
   },
 };
 

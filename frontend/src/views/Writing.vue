@@ -2,19 +2,14 @@
   <page-wrapper
     title="Writing"
     subtitle="Longer notes on what worked, what didn't, and why"
-    max-width="wide"
   >
-    <v-row v-if="writings.length">
-      <v-col
+    <div v-if="writings.length">
+      <writing-card
         v-for="writing in writings"
         :key="writing.id"
-        cols="12"
-        md="6"
-        class="mb-6"
-      >
-        <writing-card :writing="writing" />
-      </v-col>
-    </v-row>
+        :writing="writing"
+      />
+    </div>
     <p v-else class="empty-state">Nothing published yet - check back soon.</p>
   </page-wrapper>
 </template>

@@ -4,52 +4,41 @@
     subtitle="Things I've built end to end - three of them are running live, so you can try them right now"
     max-width="wide"
   >
-    <!-- Featured projects: full width, above the grid. -->
-    <section v-if="featuredProjects.length" class="featured-section">
+    <project-card
+      v-for="project in featuredProjects"
+      :key="project.id"
+      :project="project"
+      featured
+    />
+
+    <section v-if="otherProjects.length">
+      <h2 class="section-heading more-heading">More projects</h2>
       <project-card
-        v-for="project in featuredProjects"
+        v-for="project in otherProjects"
         :key="project.id"
         :project="project"
-        featured
       />
     </section>
 
-    <!-- Everything else -->
-    <section v-if="otherProjects.length">
-      <h2 class="section-heading">More Projects</h2>
-      <v-row>
-        <v-col
-          v-for="project in otherProjects"
-          :key="project.id"
-          cols="12"
-          md="6"
-          class="mb-6"
-        >
-          <project-card :project="project" />
-        </v-col>
-      </v-row>
-    </section>
-
-    <!-- Call to Action -->
-    <div class="text-center mt-8">
-      <p class="subtitle-1 mb-4">
-        Interested in collaborating or have a project in mind?
-      </p>
+    <section class="contact">
+      <p>Interested in collaborating or have a project in mind?</p>
       <v-btn
-        href="mailto:brendenrunion@gmail.com"
+        :href="`mailto:${email}`"
         color="link"
         size="large"
-        prepend-icon="$email"
+        variant="flat"
+        class="mt-4"
       >
-        Get In Touch
+        Get in touch
       </v-btn>
-    </div>
+    </section>
   </page-wrapper>
 </template>
 
 <script>
 import PageWrapper from '@/components/layout/PageWrapper.vue';
 import ProjectCard from '@/components/projects/ProjectCard.vue';
+import { about } from '@/data/about';
 import { projects } from '@/data/projects';
 
 export default {
@@ -61,6 +50,7 @@ export default {
   data() {
     return {
       projects,
+      email: about.contact.email,
     };
   },
   computed: {
@@ -75,19 +65,13 @@ export default {
 </script>
 
 <style scoped>
-.featured-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--section-gap);
-  margin-bottom: var(--section-gap);
+.more-heading {
+  padding: 1.5rem 0;
+  border-top: var(--hairline);
 }
 
-.section-heading {
-  font-size: var(--font-card-title);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+.contact {
+  padding-top: clamp(1.75rem, 5vw, 3rem);
+  border-top: var(--hairline);
 }
 </style>

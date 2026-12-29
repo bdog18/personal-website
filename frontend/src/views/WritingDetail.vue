@@ -16,7 +16,6 @@
       to="/projects"
       class="related-project"
     >
-      <v-icon class="related-project-icon">$rocket-launch-outline</v-icon>
       Part of a project - see it on the Projects page
     </router-link>
 
@@ -36,7 +35,12 @@
     </section>
 
     <div class="back-link">
-      <v-btn to="/writing" variant="outlined" prepend-icon="$arrow-left">
+      <v-btn
+        to="/writing"
+        variant="outlined"
+        size="large"
+        prepend-icon="$arrow-left"
+      >
         Back to Writing
       </v-btn>
     </div>
@@ -69,7 +73,7 @@ export default {
   computed: {
     writing() {
       return writings.find(
-        (entry) => entry.id === this.id && entry.status === 'published'
+        (entry) => entry.id === this.id && entry.status === 'published',
       );
     },
   },
@@ -107,8 +111,8 @@ export default {
 <style scoped>
 .writing-meta {
   font-size: var(--font-small);
-  opacity: 0.7;
-  margin-bottom: 0.75rem;
+  color: rgb(var(--v-theme-muted));
+  margin-bottom: 0.25rem;
 }
 
 .dot {
@@ -118,44 +122,24 @@ export default {
 .related-project {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  min-height: 44px;
   font-size: var(--font-small);
   color: rgb(var(--v-theme-link));
   text-decoration: none;
-  margin-bottom: var(--section-gap);
-}
-
-.related-project-icon {
-  font-size: 1rem !important;
+  margin-bottom: 1rem;
 }
 
 .writing-section {
-  margin-bottom: var(--section-gap);
+  margin-bottom: clamp(2rem, 5vw, 2.5rem);
 }
 
 .section-heading {
-  font-size: var(--font-card-title);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.12);
-}
-
-.prose {
-  font-size: var(--font-body);
-  line-height: 1.7;
-  margin-bottom: 1.1rem;
-}
-
-.prose:last-child {
-  margin-bottom: 0;
+  margin-bottom: 0.75rem;
 }
 
 .back-link {
   display: flex;
-  justify-content: center;
-  padding-top: var(--content-padding-tight);
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.12);
+  padding-top: 1.5rem;
+  border-top: var(--hairline);
 }
 </style>

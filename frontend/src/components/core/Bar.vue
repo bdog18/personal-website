@@ -1,30 +1,50 @@
 <template>
-  <v-app-bar id="app-bar" :elevation="4" class="app-bar">
-    <template #prepend>
-      <v-app-bar-nav-icon
-        class="nav-icon"
-        aria-label="Toggle navigation menu"
-        :ripple="false"
-        @click="$emit('toggle-drawer')"
-      ></v-app-bar-nav-icon>
-    </template>
+  <v-app-bar flat height="60" color="background" class="app-bar">
+    <div class="bar-inner">
+      <router-link to="/about" class="wordmark">Brenden Runion</router-link>
 
-    <v-app-bar-title class="app-title">
-      <span class="title-text">Brenden Runion</span>
-    </v-app-bar-title>
+      <nav class="bar-links" aria-label="Main">
+        <router-link
+          v-for="item in navigationItems"
+          :key="item.link"
+          :to="item.link"
+          class="bar-link"
+          :class="{ 'bar-link--active': $route.path.startsWith(item.link) }"
+        >
+          {{ item.title }}
+        </router-link>
+      </nav>
 
-    <template #append>
-      <div class="d-flex align-center pr-1 pr-sm-4">
-        <v-btn
-          :icon="themeIcon"
-          :aria-label="`Switch to ${isDark ? 'light' : 'dark'} theme`"
-          class="theme-toggle"
-          variant="text"
-          :ripple="false"
-          @click="toggleTheme"
-        />
-      </div>
-    </template>
+      <v-btn
+        :icon="themeIcon"
+        :aria-label="`Switch to ${isDark ? 'light' : 'dark'} theme`"
+        variant="text"
+        size="44"
+        @click="toggleTheme"
+      />
+
+      <!-- Phones: the four links do not fit beside the name, so they collapse. -->
+      <v-menu>
+        <template #activator="{ props }">
+          <v-btn
+            v-bind="props"
+            icon="$menu"
+            aria-label="Open navigation menu"
+            variant="text"
+            size="44"
+            class="menu-button"
+          />
+        </template>
+        <v-list class="menu-list" min-width="200" elevation="3" rounded="lg">
+          <v-list-item
+            v-for="item in navigationItems"
+            :key="item.link"
+            :to="item.link"
+            :title="item.title"
+          />
+        </v-list>
+      </v-menu>
+    </div>
   </v-app-bar>
 </template>
 
@@ -33,7 +53,6 @@ import { useTheme } from 'vuetify';
 
 export default {
   name: 'core-bar',
-  emits: ['toggle-drawer'],
   setup() {
     const theme = useTheme();
 
@@ -45,7 +64,12 @@ export default {
   },
   data() {
     return {
-      // Navigation items moved to drawer
+      navigationItems: [
+        { title: 'About', link: '/about' },
+        { title: 'Projects', link: '/projects' },
+        { title: 'Resume', link: '/resume' },
+        { title: 'Writing', link: '/writing' },
+      ],
     };
   },
   computed: {
@@ -54,6 +78,16 @@ export default {
     },
     themeIcon() {
       return this.isDark ? '$weather-night' : '$weather-sunny';
+    },
+  },
+  watch: {
+    // Phone browsers tint their own toolbar with this color.
+    isDark: {
+      immediate: true,
+      handler() {
+        document.querySelector('meta[name="theme-color"]').content =
+          this.theme.global.current.value.colors.background;
+      },
     },
   },
   methods: {
@@ -68,99 +102,71 @@ export default {
 
 <style scoped>
 .app-bar {
-  /* The gradient below replaces the bg-primary class, so the on-primary text
-     color it used to bring has to be set here too. */
-  color: rgb(var(--v-theme-on-primary)) !important;
-  background: linear-gradient(
-    135deg,
-    rgb(var(--v-theme-primary)) 0%,
-    rgba(var(--v-theme-primary), 0.9) 100%
-  ) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(var(--v-theme-primary), 0.3) !important;
+  border-bottom: var(--hairline);
 }
 
-.app-title {
-  flex-grow: 1;
-  text-align: center;
+.bar-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: calc(1080px + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
 }
 
-.title-text {
-  font-size: var(--font-app-title) !important;
-  font-weight: 700 !important;
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+  font-size: 1.0625rem;
+  font-weight: 600;
   white-space: nowrap;
-  letter-spacing: 0.5px;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
+  color: rgb(var(--v-theme-on-background));
+  text-decoration: none;
 }
 
-.title-text:hover {
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  transform: scale(1.02);
+.bar-links {
+  display: none;
+  gap: 0.25rem;
+  margin-right: 0.5rem;
 }
 
-.nav-icon {
-  color: white !important;
-  transition: all 0.3s ease;
+.bar-link {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 0.75rem;
   border-radius: 8px;
+  font-size: var(--font-small);
+  color: rgb(var(--v-theme-muted));
+  text-decoration: none;
+  transition:
+    color var(--ease),
+    background-color var(--ease);
 }
 
-.nav-icon:hover {
-  background-color: rgba(255, 255, 255, 0.15) !important;
-  transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+.bar-link:hover {
+  color: rgb(var(--v-theme-on-background));
 }
 
-.theme-toggle {
-  color: white !important;
-  transition: all 0.3s ease;
-  border-radius: 8px;
+.bar-link--active {
+  color: rgb(var(--v-theme-on-background));
+  background-color: rgb(var(--v-theme-raised));
 }
 
-.theme-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.15) !important;
-  transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+/* Lines the last icon up with the page edge rather than its own padding. */
+.menu-button {
+  margin-right: -10px;
 }
 
-/* Enhanced primary color styling */
-.app-bar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    45deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.1) 50%,
-    transparent 70%
-  );
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
+@media (min-width: 700px) {
+  .bar-links {
+    display: flex;
+  }
 
-.app-bar:hover::before {
-  opacity: 1;
-}
-
-/* Light/Dark theme adjustments */
-.theme--light .app-bar {
-  background: linear-gradient(
-    135deg,
-    rgb(var(--v-theme-primary)) 0%,
-    rgba(var(--v-theme-primary), 0.95) 100%
-  ) !important;
-}
-
-.theme--dark .app-bar {
-  background: linear-gradient(
-    135deg,
-    rgb(var(--v-theme-primary)) 0%,
-    rgba(var(--v-theme-primary), 0.85) 100%
-  ) !important;
+  .menu-button {
+    display: none;
+  }
 }
 </style>
