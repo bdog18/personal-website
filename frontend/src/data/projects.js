@@ -25,7 +25,7 @@ export const projects = [
     featured: true,
     status: { label: 'Live', tone: 'success' },
     cover: {
-      icon: 'mdi-shield-search',
+      icon: '$shield-search',
       gradient:
         'linear-gradient(135deg, #14251c 0%, #2f7a4f 55%, #9ccc65 100%)',
       // CC0 1.0 (freestocks.org, via Wikimedia Commons / Openverse) -
@@ -60,13 +60,13 @@ export const projects = [
       {
         label: 'Try the Live Demo',
         href: 'https://misinfo-agent.brendenrunion.com',
-        icon: 'mdi-open-in-new',
+        icon: '$open-in-new',
         primary: true,
       },
       {
         label: 'View Code',
         href: 'https://github.com/bdog18/misinfo-agent',
-        icon: 'mdi-github',
+        icon: '$github',
         primary: false,
       },
     ],
@@ -78,7 +78,7 @@ export const projects = [
     featured: true,
     status: { label: 'Live', tone: 'success' },
     cover: {
-      icon: 'mdi-text-search',
+      icon: '$text-search',
       gradient:
         'linear-gradient(135deg, #0a1a3f 0%, #0457f1 55%, #6494ed 100%)',
       // CC0 1.0 (Pablodbds, via Wikimedia Commons / Openverse) —
@@ -114,13 +114,13 @@ export const projects = [
       {
         label: 'Try the Live Demo',
         href: 'https://semantic-wiki-search.brendenrunion.com',
-        icon: 'mdi-open-in-new',
+        icon: '$open-in-new',
         primary: true,
       },
       {
         label: 'View Code',
         href: 'https://github.com/bdog18/semantic-wiki-search',
-        icon: 'mdi-github',
+        icon: '$github',
         primary: false,
       },
     ],
@@ -132,7 +132,7 @@ export const projects = [
     featured: false,
     status: { label: 'Live', tone: 'success' },
     cover: {
-      icon: 'mdi-palette',
+      icon: '$palette',
       gradient:
         'linear-gradient(135deg, #7b2ff7 0%, #f107a3 50%, #ffb703 100%)',
       // CC0 (rawpixel, via Openverse) - fanned paint-sample decks.
@@ -164,13 +164,13 @@ export const projects = [
       {
         label: 'Try the Live Demo',
         href: 'https://ai-color-harmonizer.brendenrunion.com',
-        icon: 'mdi-open-in-new',
+        icon: '$open-in-new',
         primary: true,
       },
       {
         label: 'View Code',
         href: 'https://github.com/bdog18/ai-color-harmonizer',
-        icon: 'mdi-github',
+        icon: '$github',
         primary: false,
       },
     ],
@@ -182,7 +182,7 @@ export const projects = [
     featured: false,
     status: { label: 'Completed', tone: 'success' },
     cover: {
-      icon: 'mdi-radiology-box',
+      icon: '$radiology-box',
       gradient:
         'linear-gradient(135deg, #10222e 0%, #1f4f63 55%, #4a9bb5 100%)',
       // CC0 (Wikimedia Commons, via Openverse) - chest radiograph.
@@ -214,13 +214,13 @@ export const projects = [
       {
         label: 'View Notebook',
         href: 'https://nbviewer.org/github/bdog18/glcm-xray-classifier/blob/main/main.ipynb',
-        icon: 'mdi-notebook-outline',
+        icon: '$notebook-outline',
         primary: true,
       },
       {
         label: 'View Code',
         href: 'https://github.com/bdog18/glcm-xray-classifier',
-        icon: 'mdi-github',
+        icon: '$github',
         primary: false,
       },
     ],
@@ -232,7 +232,7 @@ export const projects = [
     featured: false,
     status: { label: 'In Progress', tone: 'warning' },
     cover: {
-      icon: 'mdi-gesture',
+      icon: '$gesture',
       gradient:
         'linear-gradient(135deg, #7a1f3d 0%, #c2185b 55%, #ff8a65 100%)',
     },
@@ -255,7 +255,7 @@ export const projects = [
       {
         label: 'View Code',
         href: 'https://github.com/bdog18/asl-fingerspelling-classifier',
-        icon: 'mdi-github',
+        icon: '$github',
         primary: true,
       },
     ],

@@ -16,7 +16,7 @@
       to="/projects"
       class="related-project"
     >
-      <v-icon class="related-project-icon">mdi-rocket-launch-outline</v-icon>
+      <v-icon class="related-project-icon">$rocket-launch-outline</v-icon>
       Part of a project - see it on the Projects page
     </router-link>
 
@@ -36,7 +36,7 @@
     </section>
 
     <div class="back-link">
-      <v-btn to="/writing" variant="outlined" prepend-icon="mdi-arrow-left">
+      <v-btn to="/writing" variant="outlined" prepend-icon="$arrow-left">
         Back to Writing
       </v-btn>
     </div>
@@ -80,7 +80,14 @@ export default {
     writing: {
       immediate: true,
       handler(writing) {
-        if (!writing) return;
+        if (!writing) {
+          updateHead({
+            title: 'Page not found | Brenden Runion',
+            description: 'No writeup at this address.',
+            path: this.$route.path,
+          });
+          return;
+        }
         updateHead({
           title: `${writing.title} | Brenden Runion`,
           description: writing.summary,

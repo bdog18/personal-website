@@ -3,6 +3,7 @@
     <template #prepend>
       <v-app-bar-nav-icon
         class="nav-icon"
+        aria-label="Toggle navigation menu"
         :ripple="false"
         @click="$emit('toggle-drawer')"
       ></v-app-bar-nav-icon>
@@ -16,6 +17,7 @@
       <div class="d-flex align-center pr-1 pr-sm-4">
         <v-btn
           :icon="themeIcon"
+          :aria-label="`Switch to ${isDark ? 'light' : 'dark'} theme`"
           class="theme-toggle"
           variant="text"
           :ripple="false"
@@ -51,7 +53,7 @@ export default {
       return this.theme.global.name.value === 'dark';
     },
     themeIcon() {
-      return this.isDark ? 'mdi-weather-night' : 'mdi-weather-sunny';
+      return this.isDark ? '$weather-night' : '$weather-sunny';
     },
   },
   methods: {

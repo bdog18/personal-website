@@ -21,19 +21,19 @@ export const about = {
       {
         label: 'See My Projects',
         to: '/projects',
-        icon: 'mdi-rocket-launch-outline',
+        icon: '$rocket-launch-outline',
         primary: true,
       },
-      { label: 'Resume', to: '/resume', icon: 'mdi-file-document-outline' },
+      { label: 'Resume', to: '/resume', icon: '$file-document-outline' },
       {
         label: 'GitHub',
         href: 'https://github.com/bdog18',
-        icon: 'mdi-github',
+        icon: '$github',
       },
       {
         label: 'LinkedIn',
         href: 'https://www.linkedin.com/in/brenden-runion',
-        icon: 'mdi-linkedin',
+        icon: '$linkedin',
       },
     ],
   },
@@ -58,7 +58,7 @@ export const about = {
 
   focusAreas: [
     {
-      icon: 'mdi-brain',
+      icon: '$brain',
       title: 'Machine Learning & Data Science',
       description:
         'Supervised models, NLP and embedding-based retrieval, and evaluation I actually trust - cross-validation, ablations, and error analysis rather than one headline metric.',
@@ -73,7 +73,7 @@ export const about = {
       ],
     },
     {
-      icon: 'mdi-database-cog',
+      icon: '$database-cog',
       title: 'Data Engineering',
       description:
         'HIPAA-compliant ingestion pipelines, schema design that holds up across multiple programs, and query tuning on datasets large enough that the indexing strategy decides whether a report finishes at all.',
@@ -88,10 +88,10 @@ export const about = {
       ],
     },
     {
-      icon: 'mdi-application-brackets-outline',
+      icon: '$application-brackets-outline',
       title: 'Full Stack Engineering',
       description:
-        'Web applications wired to those pipelines end to end, from the schema through the API to the interface. This site included - Vue 3 and Vuetify on a Flask backend.',
+        'Web applications wired to those pipelines end to end, from the schema through the API to the interface. This site included, built with Vue 3 and Vuetify.',
       technologies: [
         '.NET',
         'Vue.js',

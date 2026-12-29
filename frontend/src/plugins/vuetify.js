@@ -1,11 +1,70 @@
 // Styles
-import '@mdi/font/css/materialdesignicons.css';
 import 'vuetify/styles';
 
 // Vuetify
 import { createVuetify } from 'vuetify';
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
+
+// Only the icons the site uses, so visitors don't download the whole icon font.
+import {
+  mdiApplicationBracketsOutline,
+  mdiArrowLeft,
+  mdiArrowRight,
+  mdiBrain,
+  mdiChevronRight,
+  mdiDatabaseCog,
+  mdiDownload,
+  mdiEmail,
+  mdiFileDocumentOutline,
+  mdiGesture,
+  mdiGithub,
+  mdiLinkedin,
+  mdiMapMarker,
+  mdiNotebookOutline,
+  mdiOpenInNew,
+  mdiPalette,
+  mdiRadiologyBox,
+  mdiRocketLaunchOutline,
+  mdiShieldSearch,
+  mdiStarFourPoints,
+  mdiTextSearch,
+  mdiWeatherNight,
+  mdiWeatherSunny,
+} from '@mdi/js';
 
 export default createVuetify({
+  // To use a new icon, import it above and add it here, then refer to it as '$name'.
+  icons: {
+    defaultSet: 'mdi',
+    aliases: {
+      ...aliases,
+      'application-brackets-outline': mdiApplicationBracketsOutline,
+      'arrow-left': mdiArrowLeft,
+      'arrow-right': mdiArrowRight,
+      brain: mdiBrain,
+      'chevron-right': mdiChevronRight,
+      'database-cog': mdiDatabaseCog,
+      download: mdiDownload,
+      email: mdiEmail,
+      'file-document-outline': mdiFileDocumentOutline,
+      gesture: mdiGesture,
+      github: mdiGithub,
+      linkedin: mdiLinkedin,
+      'map-marker': mdiMapMarker,
+      'notebook-outline': mdiNotebookOutline,
+      'open-in-new': mdiOpenInNew,
+      palette: mdiPalette,
+      'radiology-box': mdiRadiologyBox,
+      'rocket-launch-outline': mdiRocketLaunchOutline,
+      'shield-search': mdiShieldSearch,
+      'star-four-points': mdiStarFourPoints,
+      'text-search': mdiTextSearch,
+      'weather-night': mdiWeatherNight,
+      'weather-sunny': mdiWeatherSunny,
+    },
+    sets: { mdi },
+  },
+
   // Vuetify defaults `mobile` to anything under lg (1280px), which would push
   // small laptops into the collapsed-drawer layout. md (960px) is where this
   // layout actually runs out of room for a permanent drawer.
